@@ -1,0 +1,12 @@
+__pycache__/
+.ipynb_checkpoints/
+.env*
+data/
+feats/
+checkpoints/
+wandb/
+*.zip
+*.pt
+*.pth
+# probabilitas per run tidak di-commit; hanya yang terbaik disalin ke results/best/ oleh merge()
+results/*/*/probs.npz

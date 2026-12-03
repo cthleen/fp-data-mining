@@ -1,0 +1,16 @@
+numpy
+pandas
+scikit-learn
+imbalanced-learn
+lightgbm
+scikit-image
+opencv-python
+torch
+torchvision
+timm
+grad-cam
+umap-learn
+matplotlib
+streamlit
+wandb
+nbstripout
