@@ -1,5 +1,6 @@
 """Unduh dataset Mendeley (versi TANPA augmentasi) dan cek SHA-256. Pakai: python scripts/download_data.py"""
 import hashlib
+import shutil
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -11,7 +12,9 @@ OUT = Path("data")
 OUT.mkdir(exist_ok=True)
 zp = OUT / "noaug.zip"
 if not zp.exists():
-    urllib.request.urlretrieve(URL, zp)
+    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})  # Mendeley menolak User-Agent bawaan Python (403)
+    with urllib.request.urlopen(req) as r, open(zp, "wb") as f:
+        shutil.copyfileobj(r, f, 1 << 20)
 h = hashlib.sha256()
 with open(zp, "rb") as f:
     for chunk in iter(lambda: f.read(1 << 20), b""):
