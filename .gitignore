@@ -10,3 +10,4 @@ wandb/
 *.pth
 # probabilitas per run tidak di-commit; hanya yang terbaik disalin ke results/best/ oleh merge()
 results/*/*/probs.npz
+results/*/*/plantdoc_views.npz

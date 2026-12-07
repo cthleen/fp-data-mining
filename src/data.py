@@ -38,6 +38,50 @@ def data_dir():
     return d
 
 
+PLANTDOC_URL = "https://codeload.github.com/pratikkayal/PlantDoc-Dataset/zip/refs/heads/master"
+PLANTDOC_MAP = {  # folder PlantDoc -> kelas kita (28 kelas; sisanya tidak ada di PlantDoc)
+    "Apple Scab Leaf": "Apple___Apple_scab", "Apple leaf": "Apple___healthy", "Apple rust leaf": "Apple___Cedar_apple_rust",
+    "Bell_pepper leaf spot": "Pepper,_bell___Bacterial_spot", "Bell_pepper leaf": "Pepper,_bell___healthy",
+    "Blueberry leaf": "Blueberry___healthy", "Cherry leaf": "Cherry___healthy",
+    "Corn Gray leaf spot": "Corn___Cercospora_leaf_spot Gray_leaf_spot", "Corn leaf blight": "Corn___Northern_Leaf_Blight",
+    "Corn rust leaf": "Corn___Common_rust", "Peach leaf": "Peach___healthy",
+    "Potato leaf early blight": "Potato___Early_blight", "Potato leaf late blight": "Potato___Late_blight",
+    "Raspberry leaf": "Raspberry___healthy", "Soyabean leaf": "Soybean___healthy",
+    "Squash Powdery mildew leaf": "Squash___Powdery_mildew", "Strawberry leaf": "Strawberry___healthy",
+    "Tomato Early blight leaf": "Tomato___Early_blight", "Tomato Septoria leaf spot": "Tomato___Septoria_leaf_spot",
+    "Tomato leaf bacterial spot": "Tomato___Bacterial_spot", "Tomato leaf late blight": "Tomato___Late_blight",
+    "Tomato leaf mosaic virus": "Tomato___Tomato_mosaic_virus", "Tomato leaf yellow virus": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato leaf": "Tomato___healthy", "Tomato mold leaf": "Tomato___Leaf_Mold",
+    "Tomato two spotted spider mites leaf": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "grape leaf black rot": "Grape___Black_rot", "grape leaf": "Grape___healthy",
+}
+
+
+def plantdoc():
+    """PlantDoc (Singh dkk. 2020): foto lapangan berlatar asli, HANYA untuk uji eksternal (train+test-nya digabung).
+    -> (DataFrame path,label ; folder root). Diunduh sekali dari GitHub (~1 GB)."""
+    import urllib.request, zipfile
+    from PIL import Image
+    base = Path("/kaggle/temp/data") if Path("/kaggle/working").exists() else ROOT / "data"
+    root = base / "external" / "PlantDoc-Dataset-master"
+    if not root.exists():
+        zp = base / "external" / "plantdoc.zip"
+        zp.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(PLANTDOC_URL, zp)
+        with zipfile.ZipFile(zp) as z:
+            z.extractall(zp.parent)
+        zp.unlink()
+    rows = []
+    for f in sorted(root.glob("*/*/*"), key=lambda p: p.as_posix()):
+        if f.parent.name in PLANTDOC_MAP and f.suffix.lower() in {".jpg", ".jpeg", ".png"}:
+            try:
+                Image.open(f).verify()  # beberapa file rusak / bukan gambar
+            except Exception:
+                continue
+            rows.append({"path": f.relative_to(root).as_posix(), "label": PLANTDOC_MAP[f.parent.name]})
+    return pd.DataFrame(rows), root
+
+
 def train_transform(extra=()):
     """Augmentasi standar untuk train. extra: transform PIL tambahan sebelum augmentasi (mis. CLAHE)."""
     from torchvision import transforms as T

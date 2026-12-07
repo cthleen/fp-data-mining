@@ -1,0 +1,63 @@
+run,cara,dev_acc,dev_macro_f1,dev_macro_prec,test_acc,test_macro_f1,test_macro_prec
+baseline,1 tampilan,0.0935,0.1123,0.4179,0.1653,0.1927,0.3681
+baseline,TTA 8 + 28 kelas,0.2643,0.2175,0.3049,0.322,0.2814,0.3325
+baseline_scarce,1 tampilan,0.0875,0.101,0.3099,0.1525,0.1711,0.3161
+baseline_scarce,TTA 8 + 28 kelas,0.2357,0.1813,0.2792,0.2881,0.2316,0.3681
+baseline_seed1,1 tampilan,0.0892,0.1105,0.3516,0.1398,0.1617,0.2518
+baseline_seed1,TTA 8 + 28 kelas,0.2442,0.2006,0.294,0.3051,0.2376,0.2761
+baseline_seed2,1 tampilan,0.1174,0.1362,0.389,0.161,0.1887,0.393
+baseline_seed2,TTA 8 + 28 kelas,0.2664,0.2216,0.3179,0.3093,0.2836,0.4183
+bg_paste,1 tampilan,0.1964,0.2005,0.3287,0.2627,0.2504,0.3403
+bg_paste,TTA 8 + 28 kelas,0.3096,0.2415,0.3201,0.3432,0.277,0.3039
+bg_paste2_strong,1 tampilan,0.281,0.2797,0.399,0.339,0.3275,0.391
+bg_paste2_strong,TTA 8 + 28 kelas,0.3962,0.336,0.4027,0.3898,0.3361,0.3614
+bg_paste2_strong_fda,1 tampilan,0.2921,0.2798,0.3903,0.3475,0.3304,0.3686
+bg_paste2_strong_fda,TTA 8 + 28 kelas,0.4014,0.3394,0.3862,0.4322,0.3812,0.3987
+bg_paste2_strong_fda_12ep,1 tampilan,0.2869,0.2748,0.3943,0.3686,0.3421,0.4204
+bg_paste2_strong_fda_12ep,TTA 8 + 28 kelas,0.3958,0.3339,0.3956,0.428,0.3692,0.3886
+bg_paste2_strong_fda_ema,1 tampilan,0.2942,0.2757,0.3711,0.3644,0.3451,0.3871
+bg_paste2_strong_fda_ema,TTA 8 + 28 kelas,0.3971,0.3379,0.3868,0.4364,0.3867,0.4018
+bg_paste2_strong_fda_ema_seed1,1 tampilan,0.2942,0.2784,0.373,0.3729,0.3522,0.385
+bg_paste2_strong_fda_ema_seed1,TTA 8 + 28 kelas,0.3847,0.3338,0.4094,0.4364,0.3933,0.4172
+bg_paste2_strong_fda_ema_seed2,1 tampilan,0.2925,0.2764,0.3906,0.3686,0.3586,0.4341
+bg_paste2_strong_fda_ema_seed2,TTA 8 + 28 kelas,0.4073,0.3446,0.4009,0.428,0.3741,0.394
+bg_paste2_strong_fda_erase,1 tampilan,0.2677,0.2621,0.4355,0.3475,0.3355,0.4134
+bg_paste2_strong_fda_erase,TTA 8 + 28 kelas,0.383,0.3234,0.3994,0.4153,0.3541,0.3746
+bg_paste2_strong_fda_seed1,1 tampilan,0.2878,0.2772,0.3763,0.3771,0.3618,0.4116
+bg_paste2_strong_fda_seed1,TTA 8 + 28 kelas,0.3886,0.3341,0.387,0.428,0.3869,0.4123
+bg_paste2_strong_fda_seed2,1 tampilan,0.2758,0.2668,0.3927,0.3602,0.3475,0.4198
+bg_paste2_strong_fda_seed2,TTA 8 + 28 kelas,0.4099,0.3479,0.4227,0.4195,0.3642,0.3978
+bg_paste2_strong_slowbb,1 tampilan,0.2139,0.2217,0.3047,0.322,0.3059,0.3812
+bg_paste2_strong_slowbb,TTA 8 + 28 kelas,0.3292,0.2855,0.3614,0.3898,0.3228,0.3452
+bg_paste_strong,1 tampilan,0.2336,0.2344,0.346,0.3093,0.2859,0.3425
+bg_paste_strong,TTA 8 + 28 kelas,0.3587,0.2951,0.3559,0.3898,0.3298,0.3326
+bg_paste_strong_12ep,1 tampilan,0.2267,0.229,0.3845,0.3263,0.3029,0.3522
+bg_paste_strong_12ep,TTA 8 + 28 kelas,0.3693,0.3004,0.3609,0.4025,0.3536,0.4117
+bg_paste_strong_seed1,1 tampilan,0.2229,0.2248,0.3736,0.3178,0.3084,0.3741
+bg_paste_strong_seed1,TTA 8 + 28 kelas,0.3531,0.299,0.3787,0.4068,0.357,0.3563
+bg_paste_strong_seed2,1 tampilan,0.2208,0.2265,0.3741,0.3051,0.2853,0.3345
+bg_paste_strong_seed2,TTA 8 + 28 kelas,0.3531,0.3023,0.3605,0.4025,0.3512,0.3666
+clahe,1 tampilan,0.0525,0.0716,0.3098,0.1059,0.1296,0.271
+clahe,TTA 8 + 28 kelas,0.1956,0.1642,0.3002,0.2542,0.2235,0.3178
+class_weight,1 tampilan,0.0905,0.1097,0.3846,0.161,0.1956,0.3641
+class_weight,TTA 8 + 28 kelas,0.257,0.2094,0.3206,0.322,0.2661,0.2987
+cmo,1 tampilan,0.0999,0.1156,0.3232,0.1525,0.1653,0.2517
+cmo,TTA 8 + 28 kelas,0.2895,0.2275,0.3203,0.3178,0.2554,0.2983
+random_split,1 tampilan,0.0944,0.1102,0.3636,0.1653,0.174,0.3426
+random_split,TTA 8 + 28 kelas,0.2412,0.2018,0.3025,0.3051,0.2558,0.301
+sqrt_sampler,1 tampilan,0.1012,0.1183,0.3502,0.1737,0.1943,0.3219
+sqrt_sampler,TTA 8 + 28 kelas,0.2472,0.1996,0.2741,0.3136,0.2603,0.2806
+strong_aug,1 tampilan,0.1426,0.1583,0.4409,0.2246,0.2407,0.349
+strong_aug,TTA 8 + 28 kelas,0.2921,0.2407,0.3478,0.3686,0.327,0.3676
+bg_paste2_strong_fda_multi,1 tampilan,0.3117,0.2991,0.3721,0.3559,0.3381,0.3611
+bg_paste2_strong_fda_multi,TTA 8 + 28 kelas,0.3971,0.3399,0.3782,0.3983,0.3517,0.3626
+bg_paste2_strong_fda_multi_seed1,1 tampilan,0.3318,0.3139,0.3863,0.3771,0.358,0.4421
+bg_paste2_strong_fda_multi_seed1,TTA 8 + 28 kelas,0.4099,0.3591,0.4352,0.428,0.3753,0.4316
+bg_paste2_strong_fda_multi_seed2,1 tampilan,0.307,0.2952,0.4201,0.3983,0.3785,0.46
+bg_paste2_strong_fda_multi_seed2,TTA 8 + 28 kelas,0.3962,0.3458,0.427,0.411,0.3672,0.4
+bg_paste2_strong_fda_ema_12ep,1 tampilan,0.3044,0.2902,0.4294,0.3814,0.3581,0.433
+bg_paste2_strong_fda_ema_12ep,TTA 8 + 28 kelas,0.4061,0.3452,0.4404,0.4237,0.3678,0.3886
+bg_paste2_strong_fda_ema_12ep_seed1,1 tampilan,0.3032,0.2975,0.3979,0.411,0.3981,0.4676
+bg_paste2_strong_fda_ema_12ep_seed1,TTA 8 + 28 kelas,0.4146,0.3582,0.4328,0.4576,0.4064,0.4275
+bg_paste2_strong_fda_ema_12ep_seed2,1 tampilan,0.2929,0.2865,0.4171,0.3559,0.3448,0.4112
+bg_paste2_strong_fda_ema_12ep_seed2,TTA 8 + 28 kelas,0.4137,0.3535,0.4025,0.428,0.3766,0.3825
