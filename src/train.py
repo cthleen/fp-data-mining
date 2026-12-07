@@ -9,6 +9,7 @@ import numpy as np
 import timm
 import torch
 from torch.utils.data import DataLoader
+from tqdm.auto import tqdm
 
 if __package__:
     from . import data, metrics, runlog
@@ -88,16 +89,21 @@ def fit(model_name, cfg):
     for epoch in range(1, cfg["epochs"] + 1):
         model.train()
         total_loss = 0.0
-        for images, labels in train:
-            images = images.to(device, non_blocking=True)
-            labels = labels.to(device, non_blocking=True)
-            optimizer.zero_grad(set_to_none=True)
-            with torch.autocast(device.type, enabled=amp):
-                loss = criterion(model(images), labels)
-            scaler.scale(loss).backward()
-            scaler.step(optimizer)
-            scaler.update()
-            total_loss += loss.item() * len(labels)
+        samples_seen = 0
+        description = f"{model_name} epoch {epoch}/{cfg['epochs']}"
+        with tqdm(train, desc=description, unit="batch", leave=False) as progress:
+            for images, labels in progress:
+                images = images.to(device, non_blocking=True)
+                labels = labels.to(device, non_blocking=True)
+                optimizer.zero_grad(set_to_none=True)
+                with torch.autocast(device.type, enabled=amp):
+                    loss = criterion(model(images), labels)
+                scaler.scale(loss).backward()
+                scaler.step(optimizer)
+                scaler.update()
+                samples_seen += len(labels)
+                total_loss += loss.item() * len(labels)
+                progress.set_postfix_str(f"loss={total_loss / samples_seen:.4f}", refresh=False)
         scheduler.step()
 
         p_val = _predict(model, val, device, amp)
