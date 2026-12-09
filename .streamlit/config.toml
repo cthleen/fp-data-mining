@@ -1,0 +1,19 @@
+# Tema app S5 (herbarium). Dibaca bila `streamlit run app/streamlit_app.py` dijalankan dari root repo.
+[theme]
+base = "light"
+primaryColor = "#4F6A2C"            # klorofil kering
+backgroundColor = "#D6DACB"         # kertas pengering
+secondaryBackgroundColor = "#C6CBB8"
+textColor = "#2E2A24"               # tinta besi-galat
+linkColor = "#4F6A2C"
+borderColor = "#9EA391"
+baseRadius = "none"
+showWidgetBorder = true
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+headingFont = "EB Garamond:https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#C6CBB8"
+
+[client]
+toolbarMode = "minimal"
