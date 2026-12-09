@@ -9,6 +9,7 @@ Pakai:
 """
 import subprocess
 import sys
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -17,9 +18,26 @@ ROOT = Path(__file__).resolve().parents[1]
 MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)  # ImageNet, bukan dihitung dari data kita
 SIZE = 224
 
+# Nama kelas pada arsip Mendeley berbeda untuk kelas gray leaf spot.
+DATASET_DIR_ALIASES = {
+    "Corn___Cercospora_leaf_spot Gray_leaf_spot": "Corn___Cercospora",
+}
+
+
+def resolve_image_path(path, root=None):
+    """Resolve path dari CSV split, termasuk nama folder yang berbeda di arsip dataset."""
+    root = Path(root) if root is not None else data_dir()
+    rel = Path(path)
+    if not rel.parts:
+        return root / rel
+    actual_class = DATASET_DIR_ALIASES.get(rel.parts[0], rel.parts[0])
+    return root / actual_class / Path(*rel.parts[1:])
+
 
 def load_split(name):
     """name: 'train' | 'val' | 'test' -> DataFrame(path, label, group)."""
+    if name not in {"train", "val", "test"}:
+        raise ValueError("name harus salah satu dari: train, val, test")
     return pd.read_csv(ROOT / "splits" / f"{name}.csv")
 
 
@@ -29,12 +47,46 @@ def classes():
 
 
 def data_dir():
-    """Folder citra. Diunduh dulu kalau belum ada; di Kaggle ke /kaggle/temp supaya tidak ikut jadi output."""
+    """Folder citra lengkap; unduh otomatis bila belum tersedia."""
     base = Path("/kaggle/temp/data") if Path("/kaggle/working").exists() else ROOT / "data"
-    d = base / "Plant_leave_diseases_dataset_without_augmentation"
-    if not d.exists():
-        base.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "download_data.py")], cwd=base.parent, check=True)
+    dataset_name = "Plant_leave_diseases_dataset_without_augmentation"
+    override = os.getenv("FPDM_DATASET_DIR")
+    candidates = ([Path(override).expanduser().resolve()] if override else []) + [
+        base / dataset_name, ROOT / "src" / "Dataset" / dataset_name
+    ]
+
+    def missing_files(root):
+        missing = []
+        for split in ("train", "val", "test"):
+            df = load_split(split)
+            missing.extend(str(resolve_image_path(p, root)) for p in df.path
+                           if not resolve_image_path(p, root).is_file())
+        return missing
+
+    for candidate in candidates:
+        if candidate.is_dir() and not missing_files(candidate):
+            return candidate
+
+    base.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "download_data.py"), "--output", str(base)],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(
+            f"Dataset tidak lengkap dan unduhan otomatis dari Mendeley gagal. "
+            f"Pastikan internet aktif, atau atur FPDM_DATASET_DIR ke folder dataset yang lengkap. "
+            f"Lokasi default: {base / dataset_name}. "
+            f"Detail downloader: {(exc.stderr or exc.stdout or str(exc)).strip()}"
+        ) from exc
+    d = base / dataset_name
+    missing = missing_files(d)
+    if missing:
+        raise FileNotFoundError(
+            f"Dataset tidak lengkap di {d}: {len(missing)} file split hilang. "
+            f"Contoh: {missing[0]}"
+        )
     return d
 
 
@@ -64,6 +116,8 @@ def plantdoc():
     from PIL import Image
     base = Path("/kaggle/temp/data") if Path("/kaggle/working").exists() else ROOT / "data"
     root = base / "external" / "PlantDoc-Dataset-master"
+    if not root.exists() and (ROOT / "src" / "Dataset" / "external" / "PlantDoc-Dataset-master").exists():
+        root = ROOT / "src" / "Dataset" / "external" / "PlantDoc-Dataset-master"
     if not root.exists():
         zp = base / "external" / "plantdoc.zip"
         zp.parent.mkdir(parents=True, exist_ok=True)
@@ -106,7 +160,7 @@ class LeafDataset:
         self._open = Image.open
         root = Path(root) if root else data_dir()
         idx = {c: i for i, c in enumerate(classes())}
-        self.paths = [root / p for p in df.path]
+        self.paths = [resolve_image_path(p, root) for p in df.path]
         self.y = df.label.map(idx).to_numpy()
         self.transform = transform
 
