@@ -1,0 +1,11 @@
+{
+  "family": "HSV_GLCM_LBP",
+  "classifier": "logreg_balanced",
+  "feature_dim": 150,
+  "feature_type": "handcrafted",
+  "pca": false,
+  "model_id": null,
+  "class_balance": "class_weight",
+  "seed": 42,
+  "sample_limit_per_class": 100
+}

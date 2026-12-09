@@ -1,0 +1,11 @@
+{
+  "family": "ViT-S/16_PCA",
+  "classifier": "logreg_balanced",
+  "feature_dim": 128,
+  "feature_type": "frozen_pretrained_embedding",
+  "pca": true,
+  "model_id": "vit_small_patch16_224.augreg_in1k",
+  "class_balance": "class_weight",
+  "seed": 42,
+  "sample_limit_per_class": 100
+}

@@ -1,0 +1,11 @@
+{
+  "family": "ConvNeXt-Tiny",
+  "classifier": "knn",
+  "feature_dim": 768,
+  "feature_type": "frozen_pretrained_embedding",
+  "pca": false,
+  "model_id": "convnext_tiny.fb_in1k",
+  "class_balance": "class_weight",
+  "seed": 42,
+  "sample_limit_per_class": 100
+}

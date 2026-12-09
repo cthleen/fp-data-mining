@@ -1,0 +1,23 @@
+{
+  "val_acc": 0.919523944460187,
+  "val_macro_precision": 0.9143059161404782,
+  "val_macro_recall": 0.924510093913241,
+  "val_macro_f1": 0.9169303516365548,
+  "val_weighted_precision": 0.920318790675543,
+  "val_weighted_recall": 0.919523944460187,
+  "val_weighted_f1": 0.9180870029551399,
+  "test_acc": 0.9137343927355278,
+  "test_macro_precision": 0.9149927542144903,
+  "test_macro_recall": 0.9137508462616794,
+  "test_macro_f1": 0.9122724212543349,
+  "test_weighted_precision": 0.9149594648464828,
+  "test_weighted_recall": 0.9137343927355278,
+  "test_weighted_f1": 0.9123650525011572,
+  "plantdoc_acc": 0.3220338983050847,
+  "plantdoc_macro_precision": 0.3103775853775853,
+  "plantdoc_macro_recall": 0.23294021129166056,
+  "plantdoc_macro_f1": 0.24376609492063567,
+  "plantdoc_weighted_precision": 0.4994477462274073,
+  "plantdoc_weighted_recall": 0.3220338983050847,
+  "plantdoc_weighted_f1": 0.36895794730186293
+}

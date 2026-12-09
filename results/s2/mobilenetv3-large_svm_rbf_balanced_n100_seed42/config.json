@@ -1,0 +1,11 @@
+{
+  "family": "MobileNetV3-Large",
+  "classifier": "svm_rbf_balanced",
+  "feature_dim": 1280,
+  "feature_type": "frozen_pretrained_embedding",
+  "pca": false,
+  "model_id": "mobilenetv3_large_100.ra_in1k",
+  "class_balance": "class_weight",
+  "seed": 42,
+  "sample_limit_per_class": 100
+}
