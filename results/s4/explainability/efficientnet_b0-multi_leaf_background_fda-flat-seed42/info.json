@@ -1,0 +1,1 @@
+{"run": "efficientnet_b0-multi_leaf_background_fda-flat-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 136.4275484085083, "images": 423}

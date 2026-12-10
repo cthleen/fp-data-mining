@@ -1,0 +1,1 @@
+{"run": "convnext_tiny-background_fda_ema-multi_task-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 828.2812783718109, "images": 417}

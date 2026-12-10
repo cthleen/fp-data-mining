@@ -1,0 +1,1 @@
+{"run": "convnext_tiny-background_fda-flat-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 394.9315938949585, "images": 416}

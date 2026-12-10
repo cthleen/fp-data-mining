@@ -1,0 +1,1 @@
+{"run": "mobilenetv3_large-no_preprocessing-multi_task-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 119.35287570953369, "images": 405}

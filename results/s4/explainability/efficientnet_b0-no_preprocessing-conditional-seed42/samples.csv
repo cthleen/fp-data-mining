@@ -1,0 +1,399 @@
+sample,selection,row,path,label,outcome,available,dataset,predicted,outcome_reference
+0,own,61,Apple___Apple_scab/image (422).JPG,0,correct,94,plantvillage,0,
+1,own,8,Apple___Apple_scab/image (16).JPG,0,correct,94,plantvillage,0,
+2,own,71,Apple___Apple_scab/image (478).JPG,0,correct,94,plantvillage,0,
+3,own,101,Apple___Black_rot/image (142).JPG,1,correct,91,plantvillage,1,
+4,own,158,Apple___Black_rot/image (463).JPG,1,correct,91,plantvillage,1,
+5,own,171,Apple___Black_rot/image (55).JPG,1,correct,91,plantvillage,1,
+6,own,131,Apple___Black_rot/image (305).JPG,1,wrong,1,plantvillage,17,
+7,own,206,Apple___Cedar_apple_rust/image (245).JPG,2,correct,40,plantvillage,2,
+8,own,224,Apple___Cedar_apple_rust/image (96).JPG,2,correct,40,plantvillage,2,
+9,own,215,Apple___Cedar_apple_rust/image (67).JPG,2,correct,40,plantvillage,2,
+10,own,351,Apple___healthy/image (252).JPG,3,correct,244,plantvillage,3,
+11,own,417,Apple___healthy/image (640).JPG,3,correct,244,plantvillage,3,
+12,own,257,Apple___healthy/image (1161).JPG,3,correct,244,plantvillage,3,
+13,own,278,Apple___healthy/image (1286).JPG,3,wrong,1,plantvillage,25,
+14,own,555,Background_without_leaves/image (453).jpg,4,correct,171,plantvillage,4,
+15,own,534,Background_without_leaves/image (330).jpg,4,correct,171,plantvillage,4,
+16,own,502,Background_without_leaves/image (154).jpg,4,correct,171,plantvillage,4,
+17,own,827,Blueberry___healthy/image (737).JPG,5,correct,226,plantvillage,5,
+18,own,786,Blueberry___healthy/image (545).JPG,5,correct,226,plantvillage,5,
+19,own,732,Blueberry___healthy/image (249).JPG,5,correct,226,plantvillage,5,
+20,own,942,Cherry___Powdery_mildew/image (517).JPG,6,correct,167,plantvillage,6,
+21,own,883,Cherry___Powdery_mildew/image (144).JPG,6,correct,167,plantvillage,6,
+22,own,905,Cherry___Powdery_mildew/image (28).JPG,6,correct,167,plantvillage,6,
+23,own,1145,Cherry___healthy/image (742).JPG,7,correct,133,plantvillage,7,
+24,own,1148,Cherry___healthy/image (753).JPG,7,correct,133,plantvillage,7,
+25,own,1043,Cherry___healthy/image (155).JPG,7,correct,133,plantvillage,7,
+26,own,1220,Corn___Cercospora_leaf_spot Gray_leaf_spot/image (442).JPG,8,correct,68,plantvillage,8,
+27,own,1180,Corn___Cercospora_leaf_spot Gray_leaf_spot/image (182).JPG,8,correct,68,plantvillage,8,
+28,own,1223,Corn___Cercospora_leaf_spot Gray_leaf_spot/image (458).JPG,8,correct,68,plantvillage,8,
+29,own,1227,Corn___Cercospora_leaf_spot Gray_leaf_spot/image (472).JPG,8,wrong,9,plantvillage,10,
+30,own,1199,Corn___Cercospora_leaf_spot Gray_leaf_spot/image (319).JPG,8,wrong,9,plantvillage,10,
+31,own,1235,Corn___Cercospora_leaf_spot Gray_leaf_spot/image (50).jpg,8,wrong,9,plantvillage,10,
+32,own,1310,Corn___Common_rust/image (230).JPG,9,correct,179,plantvillage,9,
+33,own,1379,Corn___Common_rust/image (955).JPG,9,correct,179,plantvillage,9,
+34,own,1279,Corn___Common_rust/image (199).JPG,9,correct,179,plantvillage,9,
+35,own,1429,Corn___Northern_Leaf_Blight/image (144).JPG,10,correct,135,plantvillage,10,
+36,own,1501,Corn___Northern_Leaf_Blight/image (639).JPG,10,correct,135,plantvillage,10,
+37,own,1444,Corn___Northern_Leaf_Blight/image (235).JPG,10,correct,135,plantvillage,10,
+38,own,1532,Corn___Northern_Leaf_Blight/image (798).JPG,10,wrong,13,plantvillage,9,
+39,own,1551,Corn___Northern_Leaf_Blight/image (895).JPG,10,wrong,13,plantvillage,8,
+40,own,1503,Corn___Northern_Leaf_Blight/image (648).JPG,10,wrong,13,plantvillage,8,
+41,own,1729,Corn___healthy/image (905).jpg,11,correct,175,plantvillage,11,
+42,own,1636,Corn___healthy/image (394).jpg,11,correct,175,plantvillage,11,
+43,own,1628,Corn___healthy/image (372).jpg,11,correct,175,plantvillage,11,
+44,own,1829,Grape___Black_rot/image (420).JPG,12,correct,175,plantvillage,12,
+45,own,1779,Grape___Black_rot/image (146).JPG,12,correct,175,plantvillage,12,
+46,own,1885,Grape___Black_rot/image (73).JPG,12,correct,175,plantvillage,12,
+47,own,1784,Grape___Black_rot/image (18).JPG,12,wrong,1,plantvillage,13,
+48,own,2020,Grape___Esca_(Black_Measles)/image (314).JPG,13,correct,208,plantvillage,13,
+49,own,1970,Grape___Esca_(Black_Measles)/image (1259).JPG,13,correct,208,plantvillage,13,
+50,own,1991,Grape___Esca_(Black_Measles)/image (163).JPG,13,correct,208,plantvillage,13,
+51,own,2279,Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/image (918).JPG,14,correct,160,plantvillage,14,
+52,own,2200,Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/image (452).JPG,14,correct,160,plantvillage,14,
+53,own,2156,Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/image (167).JPG,14,correct,160,plantvillage,14,
+54,own,2333,Grape___healthy/image (371).JPG,15,correct,63,plantvillage,15,
+55,own,2297,Grape___healthy/image (135).JPG,15,correct,63,plantvillage,15,
+56,own,2310,Grape___healthy/image (183).JPG,15,correct,63,plantvillage,15,
+57,own,2713,Orange___Haunglongbing_(Citrus_greening)/image (3122).JPG,16,correct,827,plantvillage,16,
+58,own,3050,Orange___Haunglongbing_(Citrus_greening)/image (5202).JPG,16,correct,827,plantvillage,16,
+59,own,3018,Orange___Haunglongbing_(Citrus_greening)/image (5036).JPG,16,correct,827,plantvillage,16,
+60,own,3418,Peach___Bacterial_spot/image (318).JPG,17,correct,348,plantvillage,17,
+61,own,3280,Peach___Bacterial_spot/image (1605).JPG,17,correct,348,plantvillage,17,
+62,own,3264,Peach___Bacterial_spot/image (1516).JPG,17,correct,348,plantvillage,17,
+63,own,3585,Peach___healthy/image (99).JPG,18,correct,57,plantvillage,18,
+64,own,3540,Peach___healthy/image (149).JPG,18,correct,57,plantvillage,18,
+65,own,3574,Peach___healthy/image (47).JPG,18,correct,57,plantvillage,18,
+66,own,3704,"Pepper,_bell___Bacterial_spot/image (798).JPG",19,correct,152,plantvillage,19,
+67,own,3687,"Pepper,_bell___Bacterial_spot/image (724).JPG",19,correct,152,plantvillage,19,
+68,own,3703,"Pepper,_bell___Bacterial_spot/image (790).JPG",19,correct,152,plantvillage,19,
+69,own,3798,"Pepper,_bell___healthy/image (1410).JPG",20,correct,221,plantvillage,20,
+70,own,3861,"Pepper,_bell___healthy/image (457).JPG",20,correct,221,plantvillage,20,
+71,own,3910,"Pepper,_bell___healthy/image (749).JPG",20,correct,221,plantvillage,20,
+72,own,3799,"Pepper,_bell___healthy/image (1411).JPG",20,wrong,1,plantvillage,31,
+73,own,3965,Potato___Early_blight/image (140).JPG,21,correct,148,plantvillage,21,
+74,own,3980,Potato___Early_blight/image (225).JPG,21,correct,148,plantvillage,21,
+75,own,4043,Potato___Early_blight/image (591).JPG,21,correct,148,plantvillage,21,
+76,own,4172,Potato___Late_blight/image (461).JPG,22,correct,148,plantvillage,22,
+77,own,4204,Potato___Late_blight/image (675).JPG,22,correct,148,plantvillage,22,
+78,own,4206,Potato___Late_blight/image (693).JPG,22,correct,148,plantvillage,22,
+79,own,4267,Potato___healthy/image (43).JPG,23,correct,23,plantvillage,23,
+80,own,4273,Potato___healthy/image (75).JPG,23,correct,23,plantvillage,23,
+81,own,4257,Potato___healthy/image (122).JPG,23,correct,23,plantvillage,23,
+82,own,4275,Potato___healthy/image (86).JPG,23,wrong,1,plantvillage,16,
+83,own,4308,Raspberry___healthy/image (267).JPG,24,correct,52,plantvillage,24,
+84,own,4284,Raspberry___healthy/image (115).JPG,24,correct,52,plantvillage,24,
+85,own,4330,Raspberry___healthy/image (93).JPG,24,correct,52,plantvillage,24,
+86,own,4355,Soybean___healthy/image (1161).JPG,25,correct,762,plantvillage,25,
+87,own,4563,Soybean___healthy/image (2393).JPG,25,correct,762,plantvillage,25,
+88,own,4790,Soybean___healthy/image (3684).JPG,25,correct,762,plantvillage,25,
+89,own,5362,Squash___Powdery_mildew/image (948).JPG,26,correct,275,plantvillage,26,
+90,own,5170,Squash___Powdery_mildew/image (1454).JPG,26,correct,275,plantvillage,26,
+91,own,5152,Squash___Powdery_mildew/image (1346).JPG,26,correct,275,plantvillage,26,
+92,own,5374,Strawberry___Leaf_scorch/image (1047).JPG,27,correct,162,plantvillage,27,
+93,own,5505,Strawberry___Leaf_scorch/image (835).JPG,27,correct,162,plantvillage,27,
+94,own,5406,Strawberry___Leaf_scorch/image (195).JPG,27,correct,162,plantvillage,27,
+95,own,5549,Strawberry___healthy/image (204).JPG,28,correct,68,plantvillage,28,
+96,own,5593,Strawberry___healthy/image (47).JPG,28,correct,68,plantvillage,28,
+97,own,5587,Strawberry___healthy/image (426).JPG,28,correct,68,plantvillage,28,
+98,own,5808,Tomato___Bacterial_spot/image (397).JPG,29,correct,319,plantvillage,29,
+99,own,5776,Tomato___Bacterial_spot/image (227).JPG,29,correct,319,plantvillage,29,
+100,own,5639,Tomato___Bacterial_spot/image (1288).JPG,29,correct,319,plantvillage,29,
+101,own,5978,Tomato___Early_blight/image (454).JPG,30,correct,147,plantvillage,30,
+102,own,6066,Tomato___Early_blight/image (981).JPG,30,correct,147,plantvillage,30,
+103,own,6017,Tomato___Early_blight/image (709).JPG,30,correct,147,plantvillage,30,
+104,own,6029,Tomato___Early_blight/image (822).JPG,30,wrong,4,plantvillage,35,
+105,own,6000,Tomato___Early_blight/image (632).JPG,30,wrong,4,plantvillage,31,
+106,own,5979,Tomato___Early_blight/image (460).JPG,30,wrong,4,plantvillage,31,
+107,own,6096,Tomato___Late_blight/image (114).JPG,31,correct,261,plantvillage,31,
+108,own,6092,Tomato___Late_blight/image (1124).JPG,31,correct,261,plantvillage,31,
+109,own,6290,Tomato___Late_blight/image (623).JPG,31,correct,261,plantvillage,31,
+110,own,6194,Tomato___Late_blight/image (1734).JPG,31,wrong,23,plantvillage,29,
+111,own,6234,Tomato___Late_blight/image (322).jpg,31,wrong,23,plantvillage,32,
+112,own,6108,Tomato___Late_blight/image (1216).JPG,31,wrong,23,plantvillage,30,
+113,own,6374,Tomato___Leaf_Mold/image (233).JPG,32,correct,144,plantvillage,32,
+114,own,6486,Tomato___Leaf_Mold/image (884).JPG,32,correct,144,plantvillage,32,
+115,own,6424,Tomato___Leaf_Mold/image (583).JPG,32,correct,144,plantvillage,32,
+116,own,6541,Tomato___Septoria_leaf_spot/image (1174).JPG,33,correct,266,plantvillage,33,
+117,own,6598,Tomato___Septoria_leaf_spot/image (1481).JPG,33,correct,266,plantvillage,33,
+118,own,6614,Tomato___Septoria_leaf_spot/image (159).JPG,33,correct,266,plantvillage,33,
+119,own,6933,Tomato___Spider_mites Two-spotted_spider_mite/image (55).JPG,34,correct,252,plantvillage,34,
+120,own,6916,Tomato___Spider_mites Two-spotted_spider_mite/image (469).JPG,34,correct,252,plantvillage,34,
+121,own,6921,Tomato___Spider_mites Two-spotted_spider_mite/image (498).JPG,34,correct,252,plantvillage,34,
+122,own,7033,Tomato___Target_Spot/image (1101).JPG,35,correct,206,plantvillage,35,
+123,own,7040,Tomato___Target_Spot/image (1136).JPG,35,correct,206,plantvillage,35,
+124,own,7087,Tomato___Target_Spot/image (213).JPG,35,correct,206,plantvillage,35,
+125,own,7179,Tomato___Target_Spot/image (733).JPG,35,wrong,4,plantvillage,34,
+126,own,7027,Tomato___Target_Spot/image (1082).JPG,35,wrong,4,plantvillage,30,
+127,own,7064,Tomato___Target_Spot/image (130).JPG,35,wrong,4,plantvillage,34,
+128,own,8051,Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (862).JPG,36,correct,803,plantvillage,36,
+129,own,7875,Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (465).JPG,36,correct,803,plantvillage,36,
+130,own,7451,Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (2194).JPG,36,correct,803,plantvillage,36,
+131,own,7413,Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (201).JPG,36,wrong,48,plantvillage,29,
+132,own,7874,Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (4649).JPG,36,wrong,48,plantvillage,29,
+133,own,7819,Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (4286).JPG,36,wrong,48,plantvillage,29,
+134,own,8090,Tomato___Tomato_mosaic_virus/image (179).JPG,37,correct,57,plantvillage,37,
+135,own,8081,Tomato___Tomato_mosaic_virus/image (109).JPG,37,correct,57,plantvillage,37,
+136,own,8080,Tomato___Tomato_mosaic_virus/image (108).JPG,37,correct,57,plantvillage,37,
+137,own,8298,Tomato___healthy/image (597).JPG,38,correct,234,plantvillage,38,
+138,own,8239,Tomato___healthy/image (250).JPG,38,correct,234,plantvillage,38,
+139,own,8162,Tomato___healthy/image (1176).JPG,38,correct,234,plantvillage,38,
+140,own,8254,Tomato___healthy/image (332).jpg,38,wrong,2,plantvillage,4,
+141,own,8332,Tomato___healthy/image (790).JPG,38,wrong,2,plantvillage,34,
+142,own,279,train/Apple Scab Leaf/apple_scab2.jpg,0,correct,12,plantdoc,0,
+143,own,0,test/Apple Scab Leaf/052609%20Hartman%20Crabapple%20scab%20single%20leaf.JPG.jpg,0,correct,12,plantdoc,0,
+144,own,290,train/Apple Scab Leaf/applescableaf-pcd.jpg,0,correct,12,plantdoc,0,
+145,own,8,test/Apple Scab Leaf/apples_apple-scab_02_thm.jpg,0,wrong,81,plantdoc,21,
+146,own,291,train/Apple Scab Leaf/applescableaf.jpg,0,wrong,81,plantdoc,28,
+147,own,303,train/Apple Scab Leaf/img_1920.jpg,0,wrong,81,plantdoc,25,
+148,own,23,test/Apple rust leaf/20130519cedarapplerust.jpg,2,correct,2,plantdoc,2,
+149,own,450,train/Apple rust leaf/car-apple9.jpg,2,correct,2,plantdoc,2,
+150,own,455,train/Apple rust leaf/cedapp04_lg.jpg,2,wrong,87,plantdoc,8,
+151,own,458,train/Apple rust leaf/cedar-apple-rest-225x300.jpg,2,wrong,87,plantdoc,0,
+152,own,479,train/Apple rust leaf/tree-problems-cedar-apple-rust-apple-leaf-475x350.jpg,2,wrong,87,plantdoc,21,
+153,own,331,train/Apple leaf/Malus+sylvestris+-+Crab+Apple+04.jpg,3,correct,4,plantdoc,3,
+154,own,329,train/Apple leaf/Dwarf-Apple-Pink-Lady-2545.jpeg.jpg,3,correct,4,plantdoc,3,
+155,own,345,train/Apple leaf/depositphotos_30057617-Green-leaf-of-apple-tree.jpg,3,correct,4,plantdoc,3,
+156,own,381,train/Apple leaf/stock-photo-apple-leaves-isolated-on-white-background-232913425.jpg,3,wrong,87,plantdoc,5,
+157,own,325,train/Apple leaf/CRABAPPLE2_leaves.jpg,3,wrong,87,plantdoc,24,
+158,own,393,train/Apple leaf/stock-photo-red-apple-with-green-leaf-isolated-on-white-background-with-clipping-path-327512429.jpg,3,wrong,87,plantdoc,5,
+159,own,651,train/Blueberry leaf/blueberry-leaf-isolated-white-background-blueberry-leaf-isolated-99227523.jpg,5,correct,37,plantdoc,5,
+160,own,673,train/Blueberry leaf/image_1500x1500%253E.jpeg?1472756546.jpg,5,correct,37,plantdoc,5,
+161,own,654,train/Blueberry leaf/blueberry-leaf-isolated-white-background-clipping-path-87355538.jpg,5,correct,37,plantdoc,5,
+162,own,685,train/Blueberry leaf/stock-photo-blueberry-leaves-isolated-on-white-background-collection-569223157.jpg,5,wrong,80,plantdoc,7,
+163,own,638,train/Blueberry leaf/SmzpflTl.jpg,5,wrong,80,plantdoc,26,
+164,own,597,train/Blueberry leaf/179288748.jpg,5,wrong,80,plantdoc,20,
+165,own,741,train/Cherry leaf/prunus-pensylvanica-le-ahaines-a.jpg,7,correct,2,plantdoc,7,
+166,own,709,train/Cherry leaf/5dab054e26cde431baf6a8e0e3f0f258.jpg,7,correct,2,plantdoc,7,
+167,own,65,test/Cherry leaf/red-cherry-tree-leaf-isolated-crisp-white-background-35742030.jpg,7,wrong,55,plantdoc,5,
+168,own,725,train/Cherry leaf/Leaf%20cherry1.JPG.jpg,7,wrong,55,plantdoc,28,
+169,own,733,train/Cherry leaf/cherry-tree-leaves-and-fruits.jpg,7,wrong,55,plantdoc,5,
+170,own,749,train/Corn Gray leaf spot/1192.jpg,8,correct,52,plantdoc,8,
+171,own,809,train/Corn Gray leaf spot/rsz0715grayleafspot.jpg,8,correct,52,plantdoc,8,
+172,own,778,train/Corn Gray leaf spot/GrayLeafSpot_Chilvers.jpg,8,correct,52,plantdoc,8,
+173,own,760,train/Corn Gray leaf spot/CGrayLeafSpot.jpg,8,wrong,16,plantdoc,9,
+174,own,776,train/Corn Gray leaf spot/Gray-leaf-spot-Adam-Sisson-20.jpg,8,wrong,16,plantdoc,10,
+175,own,779,train/Corn Gray leaf spot/Greyleafspot.jpg,8,wrong,16,plantdoc,9,
+176,own,1059,train/Corn rust leaf/corn-rust-disease-pests-leaf-260nw-1038062233.jpg,9,correct,14,plantdoc,9,
+177,own,85,test/Corn rust leaf/0796.47southrust.jpg,9,correct,14,plantdoc,9,
+178,own,1046,train/Corn rust leaf/common-rust3.jpg,9,correct,14,plantdoc,9,
+179,own,1056,train/Corn rust leaf/corn-rust-4.jpg,9,wrong,102,plantdoc,8,
+180,own,1066,train/Corn rust leaf/disease.JPG.jpg,9,wrong,102,plantdoc,8,
+181,own,1087,train/Corn rust leaf/southern-rust-upper-side-576x1024.jpg,9,wrong,102,plantdoc,19,
+182,own,954,train/Corn leaf blight/gosswilt_TMB.jpg,10,correct,21,plantdoc,10,
+183,own,888,train/Corn leaf blight/Northern-Corn-Leaf-Blight.jpg,10,correct,21,plantdoc,10,
+184,own,885,train/Corn leaf blight/Northern-Corn-Leaf-Blight-NCLB-med.jpg,10,correct,21,plantdoc,10,
+185,own,835,train/Corn leaf blight/220px-Sporulation_on_leaf.JPG.jpg,10,wrong,171,plantdoc,8,
+186,own,886,train/Corn leaf blight/Northern-Corn-Leaf-Blight-in-Sweet-Corn.jpg,10,wrong,171,plantdoc,18,
+187,own,955,train/Corn leaf blight/gray-leaf-spot-lesions-F4.jpg,10,wrong,171,plantdoc,9,
+188,own,2469,train/grape leaf black rot/072109%20Hartman%20Grape%20black%20rot-fruit%20&%20lvs.JPG.jpg,12,correct,29,plantdoc,12,
+189,own,2476,train/grape leaf black rot/3_21_14-Caption-Black-Rot-leaf-infection.-265x265.jpg,12,correct,29,plantdoc,12,
+190,own,2493,train/grape leaf black rot/DCDl_p8UQAAf2hP.jpg,12,correct,29,plantdoc,12,
+191,own,2489,train/grape leaf black rot/Black_Rot_of_Grapes151.jpg,12,wrong,35,plantdoc,30,
+192,own,2516,train/grape leaf black rot/image_original.jpeg?1495058317.jpg,12,wrong,35,plantdoc,25,
+193,own,2499,train/grape leaf black rot/PLPATH-FRU-24_Fig1-black-rot-spots-on-grape-leaf_Page_1.jpg,12,wrong,35,plantdoc,33,
+194,own,228,test/grape leaf/depositphotos_3443387-stock-photo-the-green-grape-leaf-on.jpg,15,correct,29,plantdoc,15,
+195,own,2554,train/grape leaf/grape-leaves-878629.jpg,15,correct,29,plantdoc,15,
+196,own,2544,train/grape leaf/grape-leaf-dew-465884.jpg,15,correct,29,plantdoc,15,
+197,own,2539,train/grape leaf/grape+leaves.JPG.jpg,15,wrong,40,plantdoc,20,
+198,own,2565,train/grape leaf/grapes+003.JPG.jpg,15,wrong,40,plantdoc,12,
+199,own,2566,train/grape leaf/iisland-grape-leaves.jpg,15,wrong,40,plantdoc,18,
+200,own,1138,train/Peach leaf/dsc06413.jpg,18,correct,6,plantdoc,18,
+201,own,100,test/Peach leaf/stock-photo-peach-leaf-isolated-on-white-background-281097503.jpg,18,correct,6,plantdoc,18,
+202,own,1163,train/Peach leaf/peach-tree-trunk-new-leaf-18757494.jpg,18,correct,6,plantdoc,18,
+203,own,1182,train/Peach leaf/stock-photo-peach-leaf-isolated-370117730.jpg,18,wrong,106,plantdoc,20,
+204,own,1105,train/Peach leaf/17558-peach-and-leaves.jpg,18,wrong,106,plantdoc,5,
+205,own,1112,train/Peach leaf/366.jpg,18,wrong,106,plantdoc,19,
+206,own,529,train/Bell_pepper leaf spot/may27pepleaes001.jpg,19,correct,21,plantdoc,19,
+207,own,527,train/Bell_pepper leaf spot/image_original.jpeg?1472603885.jpg,19,correct,21,plantdoc,19,
+208,own,536,train/Bell_pepper leaf spot/pepper_phytophtera10x1200.jpg,19,correct,21,plantdoc,19,
+209,own,523,train/Bell_pepper leaf spot/image_1500x1500%253E.jpeg?1467983528.jpg,19,wrong,50,plantdoc,20,
+210,own,516,train/Bell_pepper leaf spot/e2Vlc.jpg,19,wrong,50,plantdoc,18,
+211,own,494,train/Bell_pepper leaf spot/BacterialSpot17.jpg,19,wrong,50,plantdoc,31,
+212,own,566,train/Bell_pepper leaf/bb2581.jpg,20,correct,27,plantdoc,20,
+213,own,41,test/Bell_pepper leaf/IMG_1629.JPG?1507122477.jpg,20,correct,27,plantdoc,20,
+214,own,558,train/Bell_pepper leaf/IMG_1495.JPG.jpg,20,correct,27,plantdoc,20,
+215,own,573,train/Bell_pepper leaf/green-pepper-leaf-parks-3302644.jpg,20,wrong,34,plantdoc,5,
+216,own,543,train/Bell_pepper leaf/007.JPG.jpg,20,wrong,34,plantdoc,31,
+217,own,561,train/Bell_pepper leaf/M7JV1.jpg,20,wrong,34,plantdoc,30,
+218,own,1291,train/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesion-on-a-potato-leaf-X96EFD.jpg,21,correct,45,plantdoc,21,
+219,own,1261,train/Potato leaf early blight/early-blight-2.jpg,21,correct,45,plantdoc,21,
+220,own,106,test/Potato leaf early blight/earlyblightpotato.jpg,21,correct,45,plantdoc,21,
+221,own,1255,train/Potato leaf early blight/backus-045-potato-blight.jpg,21,wrong,72,plantdoc,7,
+222,own,1256,train/Potato leaf early blight/blight-2x.jpg,21,wrong,72,plantdoc,20,
+223,own,1263,train/Potato leaf early blight/early-blight-closeup-NCSU.jpg,21,wrong,72,plantdoc,5,
+224,own,1322,train/Potato leaf late blight/460_1600.jpg,22,correct,12,plantdoc,22,
+225,own,1399,train/Potato leaf late blight/potato_late-blight_07_zoom.jpg,22,correct,12,plantdoc,22,
+226,own,1372,train/Potato leaf late blight/late-blight-lesions-potato-leaf-miller-research-809.jpg,22,correct,12,plantdoc,22,
+227,own,1404,train/Potato leaf late blight/potatolb_symptoms_meg-cornell_300x225.jpg,22,wrong,93,plantdoc,33,
+228,own,1325,train/Potato leaf late blight/B2650062-Potato_late_blight-SPL.jpg,22,wrong,93,plantdoc,31,
+229,own,1348,train/Potato leaf late blight/Late_blight_on_potato_leaf_3-58bcf5055f9b58af5c27bf74.jpg,22,wrong,93,plantdoc,20,
+230,own,119,test/Raspberry leaf/depositphotos_1323264-Raspberry-leaf-on-white.jpg,24,correct,26,plantdoc,24,
+231,own,1508,train/Raspberry leaf/red_raspberry03.jpg,24,correct,26,plantdoc,24,
+232,own,1513,train/Raspberry leaf/rubus-idaeus_0714_122911.jpg,24,correct,26,plantdoc,24,
+233,own,1499,train/Raspberry leaf/raspberry-leaves-isolated-white-background-15358743.jpg,24,wrong,93,plantdoc,15,
+234,own,124,test/Raspberry leaf/three-raspberry-green-leaves-isolated-white-background-62022932.jpg,24,wrong,93,plantdoc,31,
+235,own,1436,train/Raspberry leaf/FsSYF.jpg,24,wrong,93,plantdoc,5,
+236,own,125,test/Soyabean leaf/07feb_ma_sbr3.JPG.jpg,25,correct,2,plantdoc,25,
+237,own,1535,train/Soyabean leaf/Soy-leaves-FAZ050-2015US-IL-Wuerffel-USNQ0F002-28DAB-Plot106b.jpg,25,correct,2,plantdoc,25,
+238,own,1519,train/Soyabean leaf/487977347.jpg,25,wrong,63,plantdoc,7,
+239,own,1547,train/Soyabean leaf/detailed-view-single-soybean-leaf-very-green-crop-growing-field-43444691.jpg,25,wrong,63,plantdoc,20,
+240,own,1544,train/Soyabean leaf/asoybeanleafcloseup.JPG.jpg,25,wrong,63,plantdoc,15,
+241,own,1656,train/Squash Powdery mildew leaf/dusty-mildew-on-plants-control-powdery-mildew-identifying-powdery-mildew-plant-spray-powdery-mildew-jade-plant-treatment.jpg,26,correct,97,plantdoc,26,
+242,own,1699,train/Squash Powdery mildew leaf/woman-cutting-off-yellow-summer-squash-leaves-with-powdery-mildew-eef3dd.jpg,26,correct,97,plantdoc,26,
+243,own,1624,train/Squash Powdery mildew leaf/IMG_5457.jpg,26,correct,97,plantdoc,26,
+244,own,1598,train/Squash Powdery mildew leaf/628x471.jpg,26,wrong,33,plantdoc,12,
+245,own,1610,train/Squash Powdery mildew leaf/DIYPowderyMildewSpray.jpg,26,wrong,33,plantdoc,0,
+246,own,1606,train/Squash Powdery mildew leaf/Aug+16+2010+049.jpg,26,wrong,33,plantdoc,12,
+247,own,1777,train/Strawberry leaf/strawberry-leaves-beautiful-shot-white-background-53944290.jpg,28,correct,18,plantdoc,28,
+248,own,1701,train/Strawberry leaf/102_0829.JPG.jpg,28,correct,18,plantdoc,28,
+249,own,1787,train/Strawberry leaf/yellow-strawberry-leaves.jpg.1080x0_q100_crop-scale.jpg,28,correct,18,plantdoc,28,
+250,own,1756,train/Strawberry leaf/single-green-strawberry-leaf-isolated-white-12750533.jpg,28,wrong,78,plantdoc,15,
+251,own,1775,train/Strawberry leaf/strawberry-leaves-14363903.jpg,28,wrong,78,plantdoc,15,
+252,own,1707,train/Strawberry leaf/344d1150577229-strange-strawberry-leaves-unhealthy-maxim.jpg,28,wrong,78,plantdoc,24,
+253,own,2048,train/Tomato leaf bacterial spot/Jeter%20Mtn%20Farm_7053.JPG.jpg,29,correct,1,plantdoc,29,
+254,own,2074,train/Tomato leaf bacterial spot/bacterial%20leaf%20spot.jpg,29,wrong,109,plantdoc,30,
+255,own,2014,train/Tomato leaf bacterial spot/266914753eb19d87b80567baed1a0f66.jpg,29,wrong,109,plantdoc,26,
+256,own,2052,train/Tomato leaf bacterial spot/Leaf-spots-on-tomato-leaves-Credits-Hank-Dankers_Q320.jpg,29,wrong,109,plantdoc,19,
+257,own,1798,train/Tomato Early blight leaf/5086-early.jpg,30,correct,18,plantdoc,30,
+258,own,1808,train/Tomato Early blight leaf/Early_Blight_of_Tomato1687.jpg,30,correct,18,plantdoc,30,
+259,own,153,test/Tomato Early blight leaf/early_blight1-150x150.jpg,30,correct,18,plantdoc,30,
+260,own,1829,train/Tomato Early blight leaf/dscn3168.jpg,30,wrong,70,plantdoc,26,
+261,own,1831,train/Tomato Early blight leaf/early%20blight%20%283%29.jpg?itok=UMYWI0xr.jpg,30,wrong,70,plantdoc,21,
+262,own,1811,train/Tomato Early blight leaf/IMG_0591.jpg,30,wrong,70,plantdoc,12,
+263,own,2109,train/Tomato leaf late blight/20150619d.jpg,31,correct,38,plantdoc,31,
+264,own,2129,train/Tomato leaf late blight/Late-Blight-on-Tomato-4JDill.jpg,31,correct,38,plantdoc,31,
+265,own,2204,train/Tomato leaf late blight/tomato_D33a-Late-blight-015-OMAFHRT_zoom.jpg,31,correct,38,plantdoc,31,
+266,own,2178,train/Tomato leaf late blight/lateblightTom_lesion3.jpg,31,wrong,73,plantdoc,21,
+267,own,2198,train/Tomato leaf late blight/tomato-late-blight-phytophthora-infestans-mycelium-and-lesions-on-a15yr2.jpg,31,wrong,73,plantdoc,22,
+268,own,2152,train/Tomato leaf late blight/dsc_4621c.jpg,31,wrong,73,plantdoc,20,
+269,own,2445,train/Tomato mold leaf/tdisease6.jpg,32,correct,3,plantdoc,32,
+270,own,2390,train/Tomato mold leaf/8915974546_00664cefe3_z.jpg,32,correct,3,plantdoc,32,
+271,own,211,test/Tomato mold leaf/50%20Leafmold%20Top.jpg,32,correct,3,plantdoc,32,
+272,own,2396,train/Tomato mold leaf/Fig.%2015_opta.jpg,32,wrong,88,plantdoc,26,
+273,own,2443,train/Tomato mold leaf/pm3.jpg,32,wrong,88,plantdoc,20,
+274,own,2436,train/Tomato mold leaf/leaf_mold_tomato4x1200.jpg,32,wrong,88,plantdoc,19,
+275,own,1896,train/Tomato Septoria leaf spot/6078710516023296.jpeg.jpg,33,correct,33,plantdoc,33,
+276,own,166,test/Tomato Septoria leaf spot/sept4disease-019.jpg,33,correct,33,plantdoc,33,
+277,own,162,test/Tomato Septoria leaf spot/6447731_orig.jpg,33,correct,33,plantdoc,33,
+278,own,1961,train/Tomato Septoria leaf spot/septoria-lycopersici-ascomycota-common-fungal-leaf-disease-of-tomato-picture-id128110611.jpg,33,wrong,118,plantdoc,30,
+279,own,1922,train/Tomato Septoria leaf spot/Septoria_Leaf_Spot_of_Tomato186.jpg,33,wrong,118,plantdoc,19,
+280,own,1875,train/Tomato Septoria leaf spot/28018723549_3a16c1467b_b.jpg,33,wrong,118,plantdoc,26,
+281,own,2463,train/Tomato two spotted spider mites leaf/SpotSpeckBlightMite-1l4v879.jpg,34,wrong,2,plantdoc,7,
+282,own,2464,train/Tomato two spotted spider mites leaf/comparing-diseases-4-canker-tomato-1y51ejs.jpg,34,wrong,2,plantdoc,20,
+283,own,2274,train/Tomato leaf yellow virus/IMG_2686.JPG.jpg,36,correct,6,plantdoc,36,
+284,own,2273,train/Tomato leaf yellow virus/IMG_2684.JPG.jpg,36,correct,6,plantdoc,36,
+285,own,2305,train/Tomato leaf yellow virus/tomato-yellow-leaf-curl-disease-260nw-1006958086.jpg,36,correct,6,plantdoc,36,
+286,own,197,test/Tomato leaf yellow virus/17fc47.jpg,36,wrong,70,plantdoc,5,
+287,own,2303,train/Tomato leaf yellow virus/tomato-yellow-closeup-3.jpg,36,wrong,70,plantdoc,7,
+288,own,2285,train/Tomato leaf yellow virus/Tomato2.jpg,36,wrong,70,plantdoc,7,
+289,own,2232,train/Tomato leaf mosaic virus/mosiac-virus3.jpg,37,wrong,54,plantdoc,38,
+290,own,2215,train/Tomato leaf mosaic virus/TMV-3.jpg,37,wrong,54,plantdoc,7,
+291,own,2221,train/Tomato leaf mosaic virus/d41c86a650e49b8066d6b347d8e9d3ad.jpg,37,wrong,54,plantdoc,26,
+292,own,205,test/Tomato leaf/DSCN1015.JPG.jpg,38,correct,2,plantdoc,38,
+293,own,2374,train/Tomato leaf/tomato-leaves-17427786.jpg,38,correct,2,plantdoc,38,
+294,own,2353,train/Tomato leaf/flies.jpg,38,wrong,61,plantdoc,15,
+295,own,2362,train/Tomato leaf/single-a-green-leaf-of-tomato-picture-id496662675?k=6&m=496662675&s=612x612&w=0&h=6zKfv022H_9cLQSIR_kpcOAlTeg1eIVtLBbc80PQA7Y=.jpg,38,wrong,61,plantdoc,31,
+296,own,208,test/Tomato leaf/Tomato_leaf.jpg,38,wrong,61,plantdoc,33,
+297,panel,7,test/Apple Scab Leaf/apples_apple-scab_01_zoom.jpg,0,correct,13,plantdoc,0,correct
+298,panel,311,train/Apple Scab Leaf/scab-on-foliage-300x259.jpg,0,correct,13,plantdoc,0,correct
+299,panel,264,train/Apple Scab Leaf/apple%20scab%20MF821.JPG.jpg,0,wrong,80,plantdoc,20,wrong
+300,panel,316,train/Apple Scab Leaf/schurft.jpg,0,wrong,80,plantdoc,28,wrong
+301,panel,453,train/Apple rust leaf/car2.jpg,2,wrong,89,plantdoc,19,wrong
+302,panel,26,test/Apple rust leaf/4-apple-rust2_19011_matt-bertone.jpg,2,wrong,89,plantdoc,19,wrong
+303,panel,11,test/Apple leaf/20180511_091133-24l1vhg-e1526047988236.jpg,3,wrong,10,plantdoc,18,correct
+304,panel,345,train/Apple leaf/depositphotos_30057617-Green-leaf-of-apple-tree.jpg,3,correct,10,plantdoc,3,correct
+305,panel,376,train/Apple leaf/stock-photo-apple-leaf-isolated-on-white-background-287560226.jpg,3,wrong,81,plantdoc,5,wrong
+306,panel,379,train/Apple leaf/stock-photo-apple-leaves-isolated-on-a-white-background-leaf-from-an-apple-tree-cut-from-background-520909219.jpg,3,wrong,81,plantdoc,5,wrong
+307,panel,651,train/Blueberry leaf/blueberry-leaf-isolated-white-background-blueberry-leaf-isolated-99227523.jpg,5,correct,22,plantdoc,5,correct
+308,panel,657,train/Blueberry leaf/blueberry-leaves-16311688.jpg,5,correct,22,plantdoc,5,correct
+309,panel,682,train/Blueberry leaf/red+blueberry+leaves.jpg,5,wrong,95,plantdoc,24,wrong
+310,panel,634,train/Blueberry leaf/P1200652+Vaccinium+ovalifolium+Ovalleaf+Blueberry+leaf+top+cr.jpg,5,correct,95,plantdoc,5,wrong
+311,panel,721,train/Cherry leaf/Cherry-Fruit-and-Leaves-tp1263.jpg,7,wrong,10,plantdoc,5,correct
+312,panel,713,train/Cherry leaf/Bird-Cherry-%28Prunus-Padus%29-Leaf-and-Flowers.jpg,7,wrong,10,plantdoc,18,correct
+313,panel,727,train/Cherry leaf/black-brazilian-cherry-4988.jpeg.jpg,7,wrong,47,plantdoc,20,wrong
+314,panel,734,train/Cherry leaf/cherry-tree-leaves.jpg,7,wrong,47,plantdoc,18,wrong
+315,panel,781,train/Corn Gray leaf spot/IMG_1359.JPG.jpg,8,correct,56,plantdoc,8,correct
+316,panel,799,train/Corn Gray leaf spot/gray_leaf_spot__1-14B8612C8B60CDBC8E2.jpg,8,wrong,56,plantdoc,9,correct
+317,panel,751,train/Corn Gray leaf spot/1355.51grayleafspot.jpg,8,wrong,12,plantdoc,9,wrong
+318,panel,769,train/Corn Gray leaf spot/Figure%204%20Grey%20leaf%20spot.jpg,8,wrong,12,plantdoc,10,wrong
+319,panel,1094,train/Corn rust leaf/sweetcorn_Rust-2_zoom.jpg,9,correct,7,plantdoc,9,correct
+320,panel,1053,train/Corn rust leaf/corn-leaf-rust.jpg,9,wrong,7,plantdoc,8,correct
+321,panel,1077,train/Corn rust leaf/ppth-friskop-1-corn-rust.png.jpg,9,correct,109,plantdoc,9,wrong
+322,panel,1079,train/Corn rust leaf/rust-3.jpg,9,wrong,109,plantdoc,8,wrong
+323,panel,895,train/Corn leaf blight/Northern-leaf-blight-in-corn.jpg,10,correct,23,plantdoc,10,correct
+324,panel,821,train/Corn leaf blight/071409%20Vincelli%20nlb%20on%20corn%20leaf.JPG.jpg,10,wrong,23,plantdoc,8,correct
+325,panel,866,train/Corn leaf blight/Figure%202.JPG.jpg,10,wrong,169,plantdoc,8,wrong
+326,panel,936,train/Corn leaf blight/corn-northern-corn-leaf-blight.jpg,10,wrong,169,plantdoc,8,wrong
+327,panel,2516,train/grape leaf black rot/image_original.jpeg?1495058317.jpg,12,wrong,30,plantdoc,25,correct
+328,panel,2479,train/grape leaf black rot/8-21-Anthracnose-shotholing-ANNEMIEK.jpg,12,wrong,30,plantdoc,0,correct
+329,panel,2499,train/grape leaf black rot/PLPATH-FRU-24_Fig1-black-rot-spots-on-grape-leaf_Page_1.jpg,12,wrong,34,plantdoc,33,wrong
+330,panel,2509,train/grape leaf black rot/br-ocw-dm.jpg,12,wrong,34,plantdoc,19,wrong
+331,panel,234,test/grape leaf/latest?cb=20100621160325.jpg,15,correct,21,plantdoc,15,correct
+332,panel,230,test/grape leaf/grape-leaf-14309623.jpg,15,correct,21,plantdoc,15,correct
+333,panel,2549,train/grape leaf/grape-leaves-1.jpg,15,wrong,48,plantdoc,12,wrong
+334,panel,227,test/grape leaf/P1130286.jpg,15,wrong,48,plantdoc,12,wrong
+335,panel,1106,train/Peach leaf/1921.jpg,18,wrong,112,plantdoc,20,wrong
+336,panel,1172,train/Peach leaf/peaches-growing-in-tree.jpg,18,wrong,112,plantdoc,20,wrong
+337,panel,527,train/Bell_pepper leaf spot/image_original.jpeg?1472603885.jpg,19,correct,12,plantdoc,19,correct
+338,panel,530,train/Bell_pepper leaf spot/may27pepleaes002.jpg,19,correct,12,plantdoc,19,correct
+339,panel,499,train/Bell_pepper leaf spot/Habanero1.jpg,19,wrong,59,plantdoc,26,wrong
+340,panel,538,train/Bell_pepper leaf spot/pepperplantwithbacterialspotimg3206.jpg,19,wrong,59,plantdoc,20,wrong
+341,panel,554,train/Bell_pepper leaf/DSC04477.JPG.jpg,20,wrong,36,plantdoc,28,correct
+342,panel,586,train/Bell_pepper leaf/stock-photo-closeup-of-underside-of-bell-pepper-leaf-isolated-on-white-background-114184570.jpg,20,wrong,36,plantdoc,5,correct
+343,panel,583,train/Bell_pepper leaf/seeding-peppers-a-1024x768.jpg,20,wrong,25,plantdoc,21,wrong
+344,panel,559,train/Bell_pepper leaf/IMG_2855-1.jpg,20,wrong,25,plantdoc,26,wrong
+345,panel,1249,train/Potato leaf early blight/Potato-earlyblight2.jpg,21,correct,29,plantdoc,21,correct
+346,panel,1204,train/Potato leaf early blight/1024_x_576_-_alternaria_early_infection_symptoms_spreading.jpg,21,correct,29,plantdoc,21,correct
+347,panel,1229,train/Potato leaf early blight/B2650214-Potato_leaf_blight-SPL.jpg,21,wrong,88,plantdoc,22,wrong
+348,panel,1245,train/Potato leaf early blight/Potato-Blight-Infecting-Leaves.jpg,21,wrong,88,plantdoc,31,wrong
+349,panel,1367,train/Potato leaf late blight/foliar_late_blight.jpg,22,wrong,16,plantdoc,21,correct
+350,panel,1373,train/Potato leaf late blight/late-blight-midwest_twitter.jpg,22,wrong,16,plantdoc,31,correct
+351,panel,1344,train/Potato leaf late blight/LateBlight03.jpg,22,wrong,89,plantdoc,20,wrong
+352,panel,1318,train/Potato leaf late blight/3782849713_398f3a1086_b.jpg,22,wrong,89,plantdoc,7,wrong
+353,panel,1481,train/Raspberry leaf/leaves-of-a-raspberry-stock-photo-1206396.jpg,24,wrong,9,plantdoc,38,correct
+354,panel,1465,train/Raspberry leaf/fresh-green-raspberry-leaf-isolated-on-white-background-with-clipping-KH37NJ.jpg,24,correct,9,plantdoc,24,correct
+355,panel,1439,train/Raspberry leaf/IMG_2474.JPG.jpg,24,wrong,110,plantdoc,20,wrong
+356,panel,1492,train/Raspberry leaf/raspberry-leaf-dehydrator.jpg,24,wrong,110,plantdoc,20,wrong
+357,panel,125,test/Soyabean leaf/07feb_ma_sbr3.JPG.jpg,25,correct,1,plantdoc,25,correct
+358,panel,1539,train/Soyabean leaf/Soybean%20tofu%20leaf.JPG.jpg,25,wrong,64,plantdoc,5,wrong
+359,panel,1563,train/Soyabean leaf/soybean-seedling-at-vc-stage-cotyledons-and-unifoliate-leaves-fully-J5RK4F.jpg,25,wrong,64,plantdoc,31,wrong
+360,panel,1686,train/Squash Powdery mildew leaf/powderymildewpumpkinaiyura6151.jpg,26,correct,67,plantdoc,26,correct
+361,panel,1615,train/Squash Powdery mildew leaf/Get-Rid-of-Mold-or-Powdery-Mildew-on-Squash-and-Cucumbers3-1.jpg,26,correct,67,plantdoc,26,correct
+362,panel,1602,train/Squash Powdery mildew leaf/7e565dd05211332ae896198afc622054.jpg,26,correct,63,plantdoc,26,wrong
+363,panel,1660,train/Squash Powdery mildew leaf/file.php?id=16321&t=1.jpg,26,wrong,63,plantdoc,12,wrong
+364,panel,1777,train/Strawberry leaf/strawberry-leaves-beautiful-shot-white-background-53944290.jpg,28,correct,12,plantdoc,28,correct
+365,panel,1726,train/Strawberry leaf/Strawberry-Leaves.jpg,28,correct,12,plantdoc,28,correct
+366,panel,1767,train/Strawberry leaf/strawberry+leaf+eila+collage+obsession.jpg,28,wrong,84,plantdoc,12,wrong
+367,panel,139,test/Strawberry leaf/strawberry-leaf--stock-photo-1431216.jpg,28,wrong,84,plantdoc,15,wrong
+368,panel,2048,train/Tomato leaf bacterial spot/Jeter%20Mtn%20Farm_7053.JPG.jpg,29,correct,3,plantdoc,29,correct
+369,panel,2079,train/Tomato leaf bacterial spot/bacterial-speck-tomato-3.jpg,29,wrong,3,plantdoc,19,correct
+370,panel,2075,train/Tomato leaf bacterial spot/bacterial-canker3x2400-2ia1kgd.jpg,29,wrong,107,plantdoc,19,wrong
+371,panel,2049,train/Tomato leaf bacterial spot/Leaf%2Bspot%2B1000.jpg,29,wrong,107,plantdoc,12,wrong
+372,panel,1830,train/Tomato Early blight leaf/ealryblight.jpg,30,correct,16,plantdoc,30,correct
+373,panel,1838,train/Tomato Early blight leaf/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-BH3TH0.jpg,30,wrong,16,plantdoc,31,correct
+374,panel,1827,train/Tomato Early blight leaf/confused-bacterial-canker-early-blight-zoom.JPG.jpg,30,wrong,72,plantdoc,25,wrong
+375,panel,1821,train/Tomato Early blight leaf/Tomato-blight-large.jpg,30,wrong,72,plantdoc,33,wrong
+376,panel,2135,train/Tomato leaf late blight/LateBlight-Tomato-JJ-2009-17nxg4q.jpg,31,wrong,33,plantdoc,30,correct
+377,panel,2115,train/Tomato leaf late blight/August-17-2012-Supplemental-6.jpg,31,correct,33,plantdoc,31,correct
+378,panel,2141,train/Tomato leaf late blight/Pest2369.jpg,31,wrong,78,plantdoc,33,wrong
+379,panel,2174,train/Tomato leaf late blight/late_blight_tomato_transplant2x1200.jpg,31,wrong,78,plantdoc,20,wrong
+380,panel,211,test/Tomato mold leaf/50%20Leafmold%20Top.jpg,32,correct,3,plantdoc,32,correct
+381,panel,2445,train/Tomato mold leaf/tdisease6.jpg,32,correct,3,plantdoc,32,correct
+382,panel,2379,train/Tomato mold leaf/119B_Tom_Mold.jpg,32,wrong,88,plantdoc,31,wrong
+383,panel,2441,train/Tomato mold leaf/leafmoldtomato1.jpg,32,wrong,88,plantdoc,20,wrong
+384,panel,1957,train/Tomato Septoria leaf spot/septoria-leaf-spot-tomatoes1x2400-17g2jzo.jpg,33,correct,37,plantdoc,33,correct
+385,panel,1953,train/Tomato Septoria leaf spot/septoria-leaf-spot-2.jpg,33,correct,37,plantdoc,33,correct
+386,panel,1872,train/Tomato Septoria leaf spot/20100824septoria.jpg,33,wrong,114,plantdoc,26,wrong
+387,panel,1937,train/Tomato Septoria leaf spot/bed-4-tomatoes-23jun13.jpg,33,wrong,114,plantdoc,26,wrong
+388,panel,2463,train/Tomato two spotted spider mites leaf/SpotSpeckBlightMite-1l4v879.jpg,34,wrong,2,plantdoc,7,wrong
+389,panel,2464,train/Tomato two spotted spider mites leaf/comparing-diseases-4-canker-tomato-1y51ejs.jpg,34,wrong,2,plantdoc,20,wrong
+390,panel,2274,train/Tomato leaf yellow virus/IMG_2686.JPG.jpg,36,correct,11,plantdoc,36,correct
+391,panel,2256,train/Tomato leaf yellow virus/18071.img.jpg,36,correct,11,plantdoc,36,correct
+392,panel,2261,train/Tomato leaf yellow virus/5146.jpg,36,wrong,65,plantdoc,20,wrong
+393,panel,2318,train/Tomato leaf yellow virus/tylcv.jpg,36,wrong,65,plantdoc,26,wrong
+394,panel,2220,train/Tomato leaf mosaic virus/ab40cce958c60d8b6e0ec2e4fdb8f526.jpg,37,wrong,54,plantdoc,7,wrong
+395,panel,2252,train/Tomato leaf mosaic virus/wd0phb4.jpg,37,wrong,54,plantdoc,34,wrong
+396,panel,204,test/Tomato leaf/90e2c0.jpg,38,wrong,63,plantdoc,30,wrong
+397,panel,2329,train/Tomato leaf/17371378-tomato-leaf.jpg,38,wrong,63,plantdoc,31,wrong

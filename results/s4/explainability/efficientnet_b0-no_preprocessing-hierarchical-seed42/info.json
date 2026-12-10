@@ -1,0 +1,1 @@
+{"run": "efficientnet_b0-no_preprocessing-hierarchical-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 256.935427904129, "images": 398}

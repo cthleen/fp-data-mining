@@ -1,0 +1,1 @@
+{"run": "convnext_tiny-background_fda_ema-conditional-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 782.4799757003784, "images": 411}

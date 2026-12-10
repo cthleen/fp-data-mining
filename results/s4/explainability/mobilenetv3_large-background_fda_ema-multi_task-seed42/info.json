@@ -1,0 +1,1 @@
+{"run": "mobilenetv3_large-background_fda_ema-multi_task-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 198.10492205619812, "images": 426}

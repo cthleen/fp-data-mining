@@ -1,0 +1,1 @@
+{"run": "efficientnet_b0-background_fda_ema-multi_task-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 167.52254128456116, "images": 418}

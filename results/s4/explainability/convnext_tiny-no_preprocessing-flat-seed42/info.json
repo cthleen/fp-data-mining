@@ -1,0 +1,1 @@
+{"run": "convnext_tiny-no_preprocessing-flat-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 1049.5769114494324, "images": 400}

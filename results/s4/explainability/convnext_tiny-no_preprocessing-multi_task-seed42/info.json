@@ -1,0 +1,1 @@
+{"run": "convnext_tiny-no_preprocessing-multi_task-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 779.0672552585602, "images": 403}

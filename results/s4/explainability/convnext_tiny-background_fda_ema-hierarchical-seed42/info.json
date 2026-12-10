@@ -1,0 +1,1 @@
+{"run": "convnext_tiny-background_fda_ema-hierarchical-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 769.5838487148285, "images": 420}

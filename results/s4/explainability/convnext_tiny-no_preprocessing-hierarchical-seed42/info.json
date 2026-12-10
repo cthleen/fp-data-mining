@@ -1,0 +1,1 @@
+{"run": "convnext_tiny-no_preprocessing-hierarchical-seed42", "methods": ["grad_cam", "grad_cam_plus_plus", "score_cam"], "seconds": 963.016331911087, "images": 398}

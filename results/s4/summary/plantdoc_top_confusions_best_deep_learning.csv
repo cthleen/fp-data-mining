@@ -1,0 +1,16 @@
+kelas benar,ditebak sebagai,jumlah (3 seed),tanaman sama
+Tomato___Bacterial_spot,Tomato___Septoria_leaf_spot,39,True
+Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,38,True
+Corn___Common_rust,Corn___Northern_Leaf_Blight,37,True
+Potato___Early_blight,Potato___Late_blight,34,True
+Corn___Common_rust,Corn___Cercospora_leaf_spot Gray_leaf_spot,32,True
+Peach___healthy,Blueberry___healthy,31,False
+Tomato___Early_blight,Tomato___Septoria_leaf_spot,29,True
+Tomato___Leaf_Mold,Tomato___Late_blight,26,True
+Apple___healthy,Cherry___healthy,24,False
+Blueberry___healthy,Strawberry___healthy,24,False
+Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn___Northern_Leaf_Blight,24,True
+Strawberry___healthy,Raspberry___healthy,23,False
+Potato___Late_blight,Tomato___Late_blight,21,False
+Apple___Cedar_apple_rust,"Pepper,_bell___Bacterial_spot",20,False
+Tomato___Bacterial_spot,Tomato___Early_blight,19,True
