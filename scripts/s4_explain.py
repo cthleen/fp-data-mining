@@ -52,7 +52,7 @@ from torchvision import transforms as T
 REPOSITORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY / "src"))
 import runlog  # noqa: E402
-from classification_structures import ClassScoreOutput, LeafDiseaseClassifier, cam_target_layer  # noqa: E402
+from classification_structures import ClassScoreOutput, LeafDiseaseClassifier, cam_target  # noqa: E402
 from data import MEAN, SIZE, STD, classes, data_dir, load_split, plantdoc  # noqa: E402
 from field_evaluation import restrict_to_classes  # noqa: E402
 from label_hierarchy import LabelHierarchy  # noqa: E402
@@ -166,12 +166,17 @@ def downsample(saliency):
 
 def deep_learning_explainers(model):
     from pytorch_grad_cam import GradCAM, GradCAMPlusPlus, ScoreCAM
-    wrapped = ClassScoreOutput(model).eval()
-    layers = [cam_target_layer(model)]
-    score_cam = ScoreCAM(model=wrapped, target_layers=layers)
-    score_cam.batch_size = 64
-    return wrapped, {"grad_cam": GradCAM(model=wrapped, target_layers=layers),
-                     "grad_cam_plus_plus": GradCAMPlusPlus(model=wrapped, target_layers=layers),
+    wrapped = ClassScoreOutput(model, "class_log_probabilities").eval()  # for probabilities, deletion, insertion
+    scores = ClassScoreOutput(model, "class_scores").eval()  # pre-softmax, for the gradient methods
+    probabilities = ClassScoreOutput(model, "class_probabilities", bfloat16=True).eval()  # softmax, for Score-CAM
+    layer, reshape = cam_target(model)
+    # registered before the CAM hooks, so they read float32 activations even when Score-CAM runs in bfloat16
+    layer.register_forward_hook(lambda module, inputs, output: output.float())
+    layers = [layer]
+    score_cam = ScoreCAM(model=probabilities, target_layers=layers, reshape_transform=reshape)
+    score_cam.batch_size = 256
+    return wrapped, {"grad_cam": GradCAM(model=scores, target_layers=layers, reshape_transform=reshape),
+                     "grad_cam_plus_plus": GradCAMPlusPlus(model=scores, target_layers=layers, reshape_transform=reshape),
                      "score_cam": score_cam}
 
 

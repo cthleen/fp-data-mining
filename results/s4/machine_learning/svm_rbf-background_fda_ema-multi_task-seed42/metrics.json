@@ -37,6 +37,6 @@
   "plantdoc_test_disease_acc": 0.5677966101694916,
   "plantdoc_test_error_wrong_plant": 0.3389830508474576,
   "plantdoc_test_error_right_plant_wrong_disease": 0.288135593220339,
-  "fit_cpu_seconds": 3425.4988384246826,
-  "prediction_seconds": 832.5284793376923
+  "fit_cpu_seconds": 4182.881183862686,
+  "prediction_seconds": 185.50396013259888
 }

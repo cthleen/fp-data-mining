@@ -37,7 +37,7 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY / "src"))
 sys.path.insert(0, str(REPOSITORY / "scripts"))
 import runlog  # noqa: E402
-from classification_structures import LeafDiseaseClassifier, cam_target_layer  # noqa: E402
+from classification_structures import LeafDiseaseClassifier, cam_target  # noqa: E402
 from data import data_dir, plantdoc  # noqa: E402
 from label_hierarchy import LabelHierarchy  # noqa: E402
 from preprocessing_recipes import leaf_mask  # noqa: E402
@@ -50,7 +50,8 @@ EXPECTED_MODELS = 18  # 3 backbone x 3 struktur x 2 kondisi data
 
 
 class HeadOutput(nn.Module):
-    """model(gambar) -> log-probabilitas satu head. Untuk conditional, tanaman kondisi diisi lewat given_plant."""
+    """model(gambar) -> skor satu head sebelum softmax (Grad-CAM memakai skor sebelum softmax).
+    Untuk conditional, tanaman kondisi diisi lewat given_plant."""
 
     def __init__(self, model, head):
         super().__init__()
@@ -59,13 +60,13 @@ class HeadOutput(nn.Module):
     def forward(self, images):
         outputs = self.model(images)
         if self.head == "plant":
-            return outputs["plant_log_probabilities"]
+            return outputs["plant_logits"]
         structure = self.model.structure
         if structure == "hierarchical":
-            return outputs["within_plant_log_probabilities"]
+            return outputs["within_plant_logits"]
         if structure == "multi_task":
-            return outputs["disease_log_probabilities"]
-        conditional = outputs["conditional_disease_log_probabilities"]  # (B, tanaman, penyakit)
+            return outputs["disease_logits"]
+        conditional = outputs["conditional_disease_logits"]  # (B, tanaman, penyakit)
         return conditional[torch.arange(len(images), device=images.device), self.given_plant]
 
 
@@ -111,7 +112,8 @@ def main():
         model.load_state_dict(torch.load(CHECKPOINTS / SCENARIO / f"{folder.name}.pt", map_location="cpu"))
         model = model.to(DEVICE).eval()
         heads = {"plant": HeadOutput(model, "plant").eval(), "second": HeadOutput(model, "second").eval()}
-        cams = {name: GradCAM(model=head, target_layers=[cam_target_layer(model)]) for name, head in heads.items()}
+        layer, reshape = cam_target(model)
+        cams = {name: GradCAM(model=head, target_layers=[layer], reshape_transform=reshape) for name, head in heads.items()}
 
         samples = pd.read_csv(explanations / folder.name / "samples.csv")
         records, stored_maps = [], {}

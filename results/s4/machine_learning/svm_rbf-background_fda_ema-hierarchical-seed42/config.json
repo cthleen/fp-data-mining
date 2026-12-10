@@ -23,8 +23,8 @@
     "local_8",
     "local_13"
   ],
-  "feature_extraction_seconds": 39.57412028312683,
-  "parallel_fitting_wall_seconds": 1901.5232245922089,
+  "feature_extraction_seconds": 0.26222658157348633,
+  "parallel_fitting_wall_seconds": 2515.3671610355377,
   "compute_environment": {
     "python": "3.12.3",
     "os": "Linux 7.0.0-44-generic",
