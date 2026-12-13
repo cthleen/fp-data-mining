@@ -1,0 +1,12 @@
+{
+  "family": "ConvNeXt-Tiny_RAW",
+  "classifier": "lightgbm_balanced",
+  "feature_dim": 768,
+  "feature_type": "frozen_pretrained_embedding",
+  "pca": false,
+  "representation": "RAW",
+  "model_id": "convnext_tiny.fb_in1k",
+  "class_balance": "class_weight",
+  "seed": 42,
+  "sample_limit_per_class": 100
+}
