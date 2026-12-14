@@ -1,0 +1,12 @@
+{
+  "model": "efficientnet_b0",
+  "epochs": 6,
+  "batch": 64,
+  "lr": 0.0003,
+  "seed": 1,
+  "family": "bg_paste_strong",
+  "bg": {
+    "p": 0.5
+  },
+  "aug": "kuat"
+}

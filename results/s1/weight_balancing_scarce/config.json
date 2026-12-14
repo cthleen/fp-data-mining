@@ -1,0 +1,6 @@
+{
+  "family": "weight_balancing_scarce",
+  "base": "baseline_scarce",
+  "wd": 0.0005,
+  "maxnorm": 3.176900625228882
+}

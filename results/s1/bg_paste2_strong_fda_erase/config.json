@@ -1,0 +1,23 @@
+{
+  "model": "efficientnet_b0",
+  "epochs": 6,
+  "batch": 64,
+  "lr": 0.0003,
+  "seed": 42,
+  "family": "bg_paste2_strong",
+  "bg": {
+    "versi": 2
+  },
+  "aug": "kuat",
+  "fda": {
+    "p": 0.5,
+    "beta": 0.05
+  },
+  "erase": {
+    "p": 0.5,
+    "luas": [
+      0.02,
+      0.15
+    ]
+  }
+}

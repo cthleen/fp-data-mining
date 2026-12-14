@@ -1,0 +1,6 @@
+{
+  "family": "crt_smote",
+  "base": "baseline",
+  "target": "median",
+  "sintetis": 5499
+}

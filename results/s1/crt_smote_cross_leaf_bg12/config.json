@@ -1,0 +1,6 @@
+{
+  "family": "crt_smote_cross_leaf_bg12",
+  "base": "bg_paste_strong_12ep",
+  "target": "median",
+  "sintetis": 5499
+}

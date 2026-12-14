@@ -1,0 +1,6 @@
+{
+  "family": "crt_smote_cross_leaf_scarce",
+  "base": "baseline_scarce",
+  "target": "median",
+  "sintetis": 6797
+}

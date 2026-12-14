@@ -1,0 +1,8 @@
+{
+  "model": "efficientnet_b0",
+  "epochs": 6,
+  "batch": 64,
+  "lr": 0.0003,
+  "seed": 42,
+  "family": "class_weight"
+}

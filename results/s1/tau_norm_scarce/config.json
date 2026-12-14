@@ -1,0 +1,5 @@
+{
+  "family": "tau_norm_scarce",
+  "base": "baseline_scarce",
+  "tau": 0.5
+}

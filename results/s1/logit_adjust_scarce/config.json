@@ -1,0 +1,5 @@
+{
+  "family": "logit_adjust_scarce",
+  "base": "baseline_scarce",
+  "tau": 0.5
+}

@@ -1,0 +1,6 @@
+{
+  "family": "crt_borderline_smote_bg12",
+  "base": "bg_paste_strong_12ep",
+  "target": "median",
+  "sintetis": 1481
+}

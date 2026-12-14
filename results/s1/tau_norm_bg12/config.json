@@ -1,0 +1,5 @@
+{
+  "family": "tau_norm_bg12",
+  "base": "bg_paste_strong_12ep",
+  "tau": 0.25
+}

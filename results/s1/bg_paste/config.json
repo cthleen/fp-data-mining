@@ -1,0 +1,12 @@
+{
+  "model": "efficientnet_b0",
+  "epochs": 6,
+  "batch": 64,
+  "lr": 0.0003,
+  "seed": 42,
+  "family": "bg_paste",
+  "bg": {
+    "p": 0.5,
+    "sumber": "Background_without_leaves (train)"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "family": "crt_scarce",
+  "base": "baseline_scarce",
+  "sampling": "seimbang"
+}

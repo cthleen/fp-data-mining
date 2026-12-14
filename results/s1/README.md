@@ -43,6 +43,37 @@ Catatan pembacaan:
 - Di Plant Pathology (foto close-up, daun memenuhi bingkai) keunggulan resep akhir **hilang** dengan TTA 8 (macro-F1 0,597 vs 0,607). TTA membantu bila daun kecil di bingkai (PlantDoc, PlantWild) dan merugikan bila daun sudah besar.
 - Tidak ada foto PlantDoc, PlantWild, atau Plant Pathology yang dipakai untuk training.
 
+### Uji signifikansi (bootstrap per daun)
+
+Selisih antar metode di PlantVillage test sering hanya 0,1–0,2 poin, kira-kira 8–16 foto, jadi perlu diuji apakah selisih itu nyata. Test diambil ulang 1.000 kali dengan pengembalian **per daun**, bukan per foto, karena foto dari daun yang sama saling berkaitan. Di tiap sampel dihitung selisih macro-F1 terhadap baseline. Bila rentang 95% (persentil 2,5 dan 97,5) melewati nol, selisihnya belum bisa disebut nyata. Hasilnya: semua metode imbalance memberi selisih positif ≤ +0,2 poin dengan rentang yang melewati nol, kecuali bobot kelas yang nyata lebih buruk (−0,56 poin).
+
+### Kalibrasi (ECE)
+
+ECE (15 bin, dari `metrics.json`, rata-rata 3 seed) di PlantVillage test hampir sama untuk kedua model, jadi resep akhir tidak mengubah kalibrasi:
+
+| Model | ECE val | ECE test | Rata-rata keyakinan / akurasi (test, seed 42) |
+|---|---|---|---|
+| Baseline | 0,107 | 0,103 | 0,886 / 0,986 |
+| Resep akhir | 0,112 | 0,102 | 0,877 / 0,980 |
+
+Arahnya **kurang yakin** (keyakinan lebih rendah daripada akurasi), bukan terlalu yakin. Dugaan penyebabnya label smoothing 0,1, yang membatasi keyakinan sekitar 0,9. Dugaan itu belum diuji. Arah kalibrasi di foto lapangan juga belum dicek. S5 memakai temperature scaling, jadi angka ini perlu dibaca bersama hasil kalibrasi mereka.
+
+## Kelas kecil
+
+7 kelas terkecil di data latih (108–320 foto) tidak lebih sulit di PlantVillage. Resep akhir, rata-rata 3 seed (dihitung dari `probs.npz`):
+
+| Kelas | Foto latih | Foto test | Recall | F1 |
+|---|---|---|---|---|
+| Potato healthy | 108 | 24 | 0,917 | 0,956 |
+| Apple Cedar apple rust | 191 | 40 | 0,992 | 0,992 |
+| Peach healthy | 252 | 57 | 1,000 | 0,997 |
+| Raspberry healthy | 254 | 52 | 1,000 | 1,000 |
+| Tomato mosaic virus | 261 | 57 | 1,000 | 0,997 |
+| Grape healthy | 297 | 63 | 1,000 | 0,997 |
+| Strawberry healthy | 320 | 68 | 1,000 | 1,000 |
+
+Rata-rata F1 7 kelas ini 0,991 (recall 0,987), di atas macro-F1 keseluruhan 0,979. Yang paling turun hanya Potato healthy, dan itu 2 dari 24 foto test. Kegagalan di foto lapangan juga tidak terkait ukuran kelas: di `per_class.csv`, Raspberry healthy (254 foto latih) recall PlantDoc-nya 0,83, sedangkan Peach healthy (252 foto) hampir 0 dan Tomato mosaic virus (261 foto) 0,045. Ini bukti langsung bahwa ketimpangan kelas bukan masalah di dataset ini.
+
 ## Semua percobaan
 
 PV = macro-F1 test PlantVillage. Dev = PlantDoc dev (TTA 8, 28 kelas), akurasi / macro-F1. Angka seed 42 kecuali disebut.
@@ -58,8 +89,8 @@ PV = macro-F1 test PlantVillage. Dev = PlantDoc dev (TTA 8, 28 kelas), akurasi /
 | SMOTE, cRT, logit adj., τ-norm, weight balancing, dkk. | 0,985–0,988 | tidak berubah | Tidak nyata | Selisih ≤ 0,2 poin, rentang 95% melewati nol |
 | Data latih langka (7 kelas dipotong ke ±50 foto) | 0,985 | | Tidak ada perubahan | Kesimpulan imbalance tetap |
 | Augmentasi kuat | 0,982 | 29,2% / 0,241 | Ya, sedang | Menambah variasi, latar studio tetap |
-| Ganti latar v1 + aug kuat | 0,977 | 35,5% / 0,299 | Ya, besar | Masalah utama adalah latar studio |
-| Ganti latar v2 + aug kuat | 0,979 | 39,6% / 0,336 | Ya, besar | Mask lebih bersih, latar lebih beragam |
+| Ganti latar v1 + aug kuat | 0,977 | 35,5% / 0,299 | Ya, besar | Masalah utama adalah latar studio. Mask v1: ambang Otsu pada saturasi HSV (latar abu-abu hampir tidak berwarna), tetapi ikut memotong bayangan daun |
+| Ganti latar v2 + aug kuat | 0,979 | 39,6% / 0,336 | Ya, besar | Mask lebih bersih (jarak warna Lab, bayangan tidak ikut), latar lebih beragam |
 | Backbone dilatih pelan | 0,937 | 32,9% / 0,286 | Tidak | Merusak adaptasi |
 | + Fourier mix (FDA) | 0,974 | 40,0% / 0,340 (3 seed) | Ya, kecil | Mengubah warna dan cahaya, bentuk daun tetap |
 | + random erasing | 0,972 | 38,3% / 0,323 | Tidak | Lebih buruk |
@@ -82,6 +113,29 @@ Cedar apple rust (recall 0,11–0,17 di tiga dataset), Tomato Bacterial spot (se
 - **S4 (Multi-task learning & XAI):** untuk Grad-CAM, bandingkan peta perhatian baseline dan resep akhir di foto lapangan. Hipotesisnya baseline banyak melihat latar. Belum diuji.
 - **S5 (Ensemble & deployment):** di aplikasi, pakai TTA dan batasi tebakan ke kelas daun. Kelas `Background_without_leaves` bisa dipakai sebagai peringatan "tidak terdeteksi daun". Pilihan itu belum diuji di aplikasi.
 - **Split dan label** tidak diubah. Semua skor PlantVillage di sini memakai `splits/*.csv` yang sama dengan skenario lain.
+
+## Gambar
+
+Semua ada di [`figures/`](figures/).
+
+**Ganti latar dan Fourier mix.** Baris atas foto asli (latar studio), tengah ganti latar v2, bawah ganti latar + FDA. Contoh dari data latih, hanya dipakai saat training.
+
+![Contoh ganti latar](figures/contoh_ganti_latar.png)
+
+**Perbedaan domain.** Baris PlantVillage (data latih) dibanding PlantDoc, PlantWild, dan Plant Pathology 2020, untuk kelas yang sama.
+
+![Contoh dataset eksternal](figures/contoh_dataset_eksternal.png)
+
+**Confusion matrix.**
+
+| Data | Baseline | Resep akhir |
+|---|---|---|
+| PlantDoc dev | ![](figures/cm_plantdoc_dev_baseline.png) | ![](figures/cm_plantdoc_dev_terbaik.png) |
+| PlantDoc test | ![](figures/cm_plantdoc_test_baseline.png) | ![](figures/cm_plantdoc_test_terbaik.png) |
+
+PlantVillage test (resep akhir): diagonal hampir penuh, kesalahan terbanyak Tomato Yellow Leaf Curl ke Bacterial spot.
+
+![PlantVillage test](figures/cm_plantvillage_test.png)
 
 ## Reproduksi
 
