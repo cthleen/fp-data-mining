@@ -1,6 +1,0 @@
-{
-  "family": "weight_balancing",
-  "base": "baseline",
-  "wd": 0.0005,
-  "maxnorm": 3.1668241024017334
-}

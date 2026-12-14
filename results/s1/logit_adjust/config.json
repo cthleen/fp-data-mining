@@ -1,5 +1,0 @@
-{
-  "family": "logit_adjust",
-  "base": "baseline",
-  "tau": 0.25
-}

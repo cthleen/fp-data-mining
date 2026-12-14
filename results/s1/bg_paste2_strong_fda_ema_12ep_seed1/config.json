@@ -4,7 +4,7 @@
   "batch": 64,
   "lr": 0.0003,
   "seed": 1,
-  "family": "bg_paste2_strong",
+  "family": "s1_final_b0",
   "bg": {
     "versi": 2
   },

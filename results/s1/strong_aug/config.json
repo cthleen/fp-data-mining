@@ -1,9 +1,0 @@
-{
-  "model": "efficientnet_b0",
-  "epochs": 6,
-  "batch": 64,
-  "lr": 0.0003,
-  "seed": 42,
-  "family": "strong_aug",
-  "aug": "crop 0.3-1, rot 30, jitter 0.4, blur p0.3"
-}

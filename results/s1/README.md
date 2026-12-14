@@ -2,6 +2,8 @@
 
 Pemilik: Cathleen. Notebook: [`notebooks/s1_data_prep_imbalance.ipynb`](../../notebooks/s1_data_prep_imbalance.ipynb).
 
+Di `main` hanya ada run model akhir (`bg_paste2_strong_fda_ema_12ep_seed1`, family `s1_final_b0`), supaya `merge()` dan S5 hanya mengambil satu model dari S1. Semua 55 run percobaan (`config.json` dan `metrics.json`) yang menjadi sumber tabel di bawah ada di branch [`s1-cathleen`](https://github.com/cthleen/fp-data-mining/tree/s1-cathleen/results/s1).
+
 Skenario ini bertanya dua hal: apakah cara menyiapkan data dan cara menangani class imbalance mengubah hasil EfficientNet-B0, dan apa yang membuat model gagal di foto lapangan. Model, jadwal training, dan split dikunci. Yang diubah hanya satu hal per run.
 
 ## Hasil singkat
