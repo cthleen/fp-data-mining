@@ -1,0 +1,25 @@
+{
+  "map": {
+    "apple black rot": "Apple___Black_rot",
+    "apple rust": "Apple___Cedar_apple_rust",
+    "apple scab": "Apple___Apple_scab",
+    "bell pepper bacterial spot": "Pepper,_bell___Bacterial_spot",
+    "cherry powdery mildew": "Cherry___Powdery_mildew",
+    "citrus greening disease": "Orange___Haunglongbing_(Citrus_greening)",
+    "corn gray leaf spot": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+    "corn northern leaf blight": "Corn___Northern_Leaf_Blight",
+    "corn rust": "Corn___Common_rust",
+    "grape black rot": "Grape___Black_rot",
+    "potato early blight": "Potato___Early_blight",
+    "potato late blight": "Potato___Late_blight",
+    "squash powdery mildew": "Squash___Powdery_mildew",
+    "strawberry leaf scorch": "Strawberry___Leaf_scorch",
+    "tomato bacterial leaf spot": "Tomato___Bacterial_spot",
+    "tomato early blight": "Tomato___Early_blight",
+    "tomato late blight": "Tomato___Late_blight",
+    "tomato leaf mold": "Tomato___Leaf_Mold",
+    "tomato mosaic virus": "Tomato___Tomato_mosaic_virus",
+    "tomato septoria leaf spot": "Tomato___Septoria_leaf_spot",
+    "tomato yellow leaf curl virus": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+  }
+}
