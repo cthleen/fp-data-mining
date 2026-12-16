@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "weighted",
+  "composition": "deep2",
+  "members": [
+    "s3:ConvNeXt-Tiny",
+    "s3:EfficientNet-B0"
+  ],
+  "n_folds": 5,
+  "weights": {
+    "s3:ConvNeXt-Tiny": 0.5,
+    "s3:EfficientNet-B0": 0.5
+  }
+}

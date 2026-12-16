@@ -7,8 +7,7 @@ Mode:
   ENSEMBLE  results/s5/final_ensemble.json ada DAN semua checkpoint anggota bisa dimuat.
   DEMO      selain itu. Probabilitas palsu (deterministik per foto) hanya untuk menguji tampilan.
 
-Tampilan: lembar herbarium. Foto ditempel sebagai spesimen, hasil model ditulis di label determinasi
-(pojok kanan bawah, seperti label herbarium sungguhan). Tebakan yang belum cukup yakin ditulis "indet."
+Tampilan: gaya lembar herbarium, tiga langkah: 1 foto, 2 hasil, 3 penjelasan (Grad-CAM + catatan penyakit).
 """
 import base64
 import datetime
@@ -81,62 +80,93 @@ CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 :root {{ --ink:{INK}; --paper:{PAPER}; --blotter:{BLOTTER}; --chl:{CHLOROPHYLL}; --cls:{CHLOROSIS}; --nec:{NECROSIS};
-         --serif:'EB Garamond', Garamond, 'Times New Roman', serif; --sans:'IBM Plex Sans', 'Segoe UI', sans-serif; }}
+         --serif:'EB Garamond', Garamond, 'Times New Roman', serif; --sans:'IBM Plex Sans', 'Segoe UI', sans-serif;
+         --fit:calc(100vh - 370px); }}
 html, body, [data-testid="stAppViewContainer"] {{ font-family:var(--sans); color:var(--ink); }}
-[data-testid="stHeader"] {{ background:transparent; }}
+[data-testid="stHeader"] {{ background:transparent; height:2.2rem; }}
 [data-testid="stAppViewContainer"] {{ background-color:var(--blotter); background-image:url("{VENATION}"); background-size:560px 560px; }}
 [data-testid="stSidebar"] {{ background-image:url("{VENATION}"); background-size:560px 560px; }}
-[data-testid="stMainBlockContainer"], .block-container {{ max-width:1240px; padding-top:2.2rem; padding-bottom:3rem; }}
+[data-testid="stMainBlockContainer"], .block-container {{ max-width:1500px; padding:1.3rem 2rem 1rem; }}
+[data-testid="stSidebarUserContent"] {{ padding-top:.4rem; padding-bottom:.6rem; }}
+[data-testid="stSidebarHeader"] {{ height:2.4rem; min-height:0; }}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{ gap:.7rem; }}
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {{ gap:.6rem; }}
+[data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}  /* bawaan Streamlit -1rem membuat blok HTML saling tumpuk */
+[data-testid="stMarkdownContainer"] > :last-child {{ margin-bottom:0; }}
 :focus-visible {{ outline:2px solid var(--ink) !important; outline-offset:2px; }}
 
-.hb-title {{ font-family:var(--serif); font-weight:400; font-size:clamp(2.4rem, 4.6vw, 3.9rem); line-height:1.02;
-             letter-spacing:-0.01em; margin:0 0 .6rem 0; padding:0; }}
-.hb-lead {{ font-size:1.06rem; line-height:1.55; max-width:36em; margin:0; }}
-.hb-caveat {{ font-size:.9rem; line-height:1.5; background:var(--paper); padding:.75rem .9rem; margin:.5rem 0 0; max-width:26em; }}
-.hb-caveat b {{ font-weight:600; }}
-.hb-ph {{ background:repeating-linear-gradient(135deg, transparent 0 6px, rgba(46,42,36,.08) 6px 7px); padding:0 .25em; }}
+.hb-title {{ font-family:var(--serif); font-weight:500; font-size:clamp(1.9rem, 2.6vw, 2.6rem); line-height:1.02;
+             letter-spacing:-0.01em; margin:0 0 .25rem; }}
+.hb-lead {{ font-size:.95rem; line-height:1.45; margin:0 0 .35rem; max-width:62em; color:rgba(46,42,36,.85); }}
 
-.sheet {{ background:var(--paper); position:relative; padding:3.4rem 2.2rem 1.6rem; margin:0 0 2.2rem;
+.step {{ display:flex; align-items:center; gap:.55rem; font-family:var(--serif); font-size:1.22rem; line-height:1.2; margin:0; }}
+.step span {{ display:inline-flex; align-items:center; justify-content:center; width:1.55rem; height:1.55rem; flex:none;
+              background:var(--chl); color:var(--paper); font-family:var(--sans); font-size:.82rem; font-weight:600; }}
+
+.sheet {{ background:var(--paper); position:relative; padding:1rem 1rem .6rem; margin:0 6px 8px 0;
           box-shadow:0 1px 0 #B9BEAC, 3px 4px 0 -1px var(--paper), 3px 4px 0 0 #A9AE9C, 6px 8px 0 -1px var(--paper), 6px 8px 0 0 #A9AE9C; }}
-.mount {{ position:relative; display:flex; justify-content:center; align-items:center; min-height:300px; }}
-.mount img.spec {{ max-width:100%; max-height:560px; display:block; }}
-.strap {{ position:absolute; height:14px; width:58px; background:rgba(232,228,211,.92); border:1px solid rgba(46,42,36,.12); }}
-.mount svg {{ width:100%; height:auto; max-width:620px; }}
-.label {{ width:min(100%, 25rem); margin:1.6rem 0 0 auto; border:1px solid var(--ink); padding:.7rem .9rem .8rem;
-          font-size:.9rem; background:var(--paper); position:relative; }}
-.label h4 {{ font-family:var(--serif); font-weight:500; font-size:1.12rem; margin:0 0 .45rem; padding:0; letter-spacing:0; }}
-.label dl {{ display:grid; grid-template-columns:6.4rem 1fr; gap:.18rem .6rem; margin:0; }}
-.label dt {{ color:rgba(46,42,36,.72); }}
-.label dd {{ margin:0; min-height:1.25em; border-bottom:1px dotted rgba(46,42,36,.45); }}
-.label dd i {{ font-family:var(--serif); font-size:1.08rem; }}
-.stamp {{ position:absolute; top:1.1rem; right:1.2rem; border:2px solid var(--nec); color:var(--nec); padding:.2rem .55rem;
-          font-weight:600; font-size:.82rem; line-height:1.25; background:var(--paper); z-index:3; }}
+.mount {{ position:relative; display:flex; justify-content:center; align-items:center; }}
+.mount .frame {{ position:relative; display:inline-block; line-height:0; }}
+.mount img.spec {{ max-width:100%; max-height:max(230px, var(--fit)); display:block; }}
+.mount svg {{ width:100%; height:auto; max-height:max(230px, var(--fit)); }}
+.strap {{ position:absolute; height:12px; width:50px; background:rgba(232,228,211,.92); border:1px solid rgba(46,42,36,.12); }}
+.caption {{ display:flex; justify-content:space-between; gap:.6rem; font-size:.72rem; color:rgba(46,42,36,.7); margin-top:.6rem; }}
+.stamp {{ position:absolute; top:.6rem; right:.7rem; border:2px solid var(--nec); color:var(--nec); padding:.12rem .45rem;
+          font-weight:600; font-size:.74rem; line-height:1.2; background:var(--paper); z-index:3; }}
 
-.det-status {{ display:flex; gap:.55rem; align-items:baseline; font-size:.95rem; margin:.2rem 0 .3rem; }}
+.card {{ background:var(--paper); padding:1rem 1.1rem 1.05rem; border-top:5px solid var(--st, var(--chl)); }}
+.verdict {{ display:inline-block; font-size:.78rem; font-weight:600; padding:.2rem .55rem; color:var(--paper); background:var(--st); }}
+.verdict.warn {{ color:var(--ink); }}
+.plant {{ font-size:.86rem; color:rgba(46,42,36,.75); margin:.75rem 0 .05rem; }}
+.disease {{ font-family:var(--serif); font-size:clamp(1.55rem, 2vw, 2rem); line-height:1.08; margin:0 0 .2rem; }}
+.cause {{ font-family:var(--serif); font-size:1.02rem; color:rgba(46,42,36,.8); margin:0; }}
+.conf {{ display:flex; align-items:baseline; gap:.55rem; margin:.8rem 0 0; }}
+.conf b {{ font-family:var(--serif); font-weight:500; font-size:2.5rem; line-height:1; font-variant-numeric:tabular-nums; }}
+.conf span {{ font-size:.8rem; color:rgba(46,42,36,.75); }}
+.advice {{ font-size:.84rem; line-height:1.45; margin:.7rem 0 0; padding:.55rem .65rem; background:var(--blotter); }}
+.sub {{ font-size:.8rem; font-weight:600; margin:1rem 0 .4rem; }}
+.slips {{ margin:0; padding:0; list-style:none; display:grid; gap:.5rem; }}
+.slips li {{ margin:0; padding:0; }}
+.slip-row {{ display:flex; justify-content:space-between; gap:.8rem; font-size:.84rem; line-height:1.3; }}
+.slip-row span:last-child {{ font-variant-numeric:tabular-nums; flex:none; }}
+.bar {{ height:4px; background:rgba(46,42,36,.1); margin-top:.25rem; }}
+.bar > div {{ height:4px; background:var(--chl); }}
+.slips li + li .bar > div {{ background:rgba(79,106,44,.45); }}
+
+.panel {{ background:var(--paper); padding:1rem 1.1rem; }}
+.panel .sub:first-child {{ margin-top:0; }}
+.cam {{ margin:0; }}
+.cam img {{ width:100%; max-height:max(160px, calc(100vh - 560px)); object-fit:contain; display:block; margin:0 auto; }}
+.scale {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .5rem; font-size:.7rem; margin:.5rem 0 .35rem; }}
+.scale i {{ order:-1; flex:0 0 100%; height:6px; background:linear-gradient(90deg, #30409f, #2bb3d9, #7fd34e, #f5d327, #c8261c); }}
+.muted {{ font-size:.8rem; color:rgba(46,42,36,.75); line-height:1.45; margin:.2rem 0 0; }}
+.notes {{ margin:0; font-size:.83rem; line-height:1.42; }}
+.notes dt {{ color:rgba(46,42,36,.65); font-size:.74rem; margin-top:.5rem; }}
+.notes dt:first-child {{ margin-top:0; }}
+.notes dd {{ margin:.05rem 0 0; }}
+.legend {{ margin:0; padding:0; list-style:none; font-size:.86rem; line-height:1.45; display:grid; gap:.8rem; }}
+.legend li {{ display:flex; gap:.6rem; align-items:baseline; margin:0; }}
 .sw {{ width:.8rem; height:.8rem; flex:none; display:inline-block; transform:translateY(1px); }}
-.det-name {{ font-family:var(--serif); font-size:2.15rem; line-height:1.08; margin:.1rem 0 .25rem; }}
-.det-name.indet {{ font-style:italic; }}
-.det-guess {{ font-size:.98rem; margin:0 0 1.1rem; }}
-.det-cause {{ font-family:var(--serif); font-style:italic; font-size:1.15rem; margin:0 0 1.1rem; }}
-.slips {{ margin:0 0 1.4rem; padding:0; list-style:none; }}
-.slips li.slip {{ background:var(--paper); padding:.5rem .7rem .55rem; margin:0 0 .35rem 0; }}
-.slip-row {{ display:flex; justify-content:space-between; gap:1rem; font-size:.93rem; }}
-.slip-row span:last-child {{ font-variant-numeric:tabular-nums; }}
-.bar {{ height:3px; background:rgba(46,42,36,.12); margin-top:.35rem; }}
-.bar > div {{ height:3px; background:var(--chl); }}
-.sec {{ font-family:var(--serif); font-size:1.3rem; margin:1.6rem 0 .35rem; }}
-.notes {{ display:grid; grid-template-columns:7.5rem 1fr; gap:.3rem .8rem; font-size:.95rem; line-height:1.45; margin:0; }}
-.notes dt {{ color:rgba(46,42,36,.72); }} .notes dd {{ margin:0; }}
-.muted {{ font-size:.9rem; color:rgba(46,42,36,.75); line-height:1.5; }}
-.cam img {{ width:100%; display:block; }}
-.foot {{ margin-top:3rem; font-size:.85rem; line-height:1.55; color:rgba(46,42,36,.8); max-width:48em; }}
 
-[data-testid="stFileUploaderDropzone"] {{ background:var(--paper); border:1px dashed var(--ink); border-radius:0; }}
-[data-testid="stSidebar"] h2 {{ font-family:var(--serif); font-weight:500; }}
-.side-mode {{ border-left:3px solid var(--nec); padding:.1rem 0 .1rem .6rem; font-size:.88rem; line-height:1.45; margin-bottom:1rem; }}
+[data-testid="stFileUploaderDropzone"] {{ background:var(--paper); border:1.5px dashed var(--chl); border-radius:0; padding:.55rem .75rem; }}
+[data-testid="stFileUploaderDropzoneInstructions"] {{ display:none; }}
+[data-testid="stSidebar"] h2 {{ font-family:var(--serif); font-weight:500; padding:0 0 .2rem; font-size:1.35rem; }}
+.side-mode {{ border-left:3px solid var(--nec); padding:.15rem 0 .15rem .6rem; font-size:.82rem; line-height:1.4; }}
 .side-mode.on {{ border-color:var(--chl); }}
-.notes + .muted {{ margin-top:.7rem; }}
-@media (max-width: 640px) {{ .st-key-body [data-testid="stHorizontalBlock"] {{ flex-direction:column-reverse; }} .sheet {{ padding:1.2rem 1rem 1rem; }} .label {{ width:100%; }} .det-name {{ font-size:1.8rem; }} }}
+.side-foot {{ font-size:.72rem; line-height:1.45; color:rgba(46,42,36,.8); margin-top:.6rem; }}
+
+/* laptop kecil & tablet: foto + hasil berdampingan, penjelasan turun ke baris sendiri */
+@media (max-width: 1250px) and (min-width: 641px) {{
+  .st-key-body [data-testid="stHorizontalBlock"] {{ flex-wrap:wrap; }}
+  .st-key-body [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {{ min-width:calc(50% - 1rem) !important; flex:1 1 calc(50% - 1rem) !important; }}
+  .st-key-body [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(3) {{ flex-basis:100% !important; }}
+  .cam img {{ max-height:300px; width:auto; max-width:100%; }}
+}}
+@media (max-width: 640px) {{
+  :root {{ --fit:52vh; }}
+  [data-testid="stMainBlockContainer"], .block-container {{ padding:2.6rem 1rem 2rem; }}
+  .cam img {{ max-height:320px; }}
+}}
 @media (prefers-reduced-motion: reduce) {{ * {{ transition:none !important; animation:none !important; }} }}
 </style>
 """
@@ -160,14 +190,14 @@ LEAF_SVG = f"""
 <g stroke="{INK}" stroke-width=".8" fill="none">
 <path d="M200 28 L330 40"/><path d="M262 156 L330 156"/><path d="M60 330 L120 330 L330 290"/>
 </g>
-<g font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="16" fill="{INK}">
+<g font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="18" fill="{INK}">
 <text x="338" y="36">Satu daun mengisi bingkai.</text>
-<text x="338" y="56" fill-opacity=".72">Daun kecil menurunkan akurasi.</text>
+<text x="338" y="58" fill-opacity=".72">Daun kecil menurunkan akurasi.</text>
 <text x="338" y="152">Bercak terlihat tajam.</text>
-<text x="338" y="172" fill-opacity=".72">Ini cincin konsentris early</text>
-<text x="338" y="192" fill-opacity=".72">blight dengan halo kuning.</text>
+<text x="338" y="174" fill-opacity=".72">Ini cincin konsentris early</text>
+<text x="338" y="196" fill-opacity=".72">blight dengan halo kuning.</text>
 <text x="338" y="286">Latar polos bila bisa.</text>
-<text x="338" y="306" fill-opacity=".72">Model belajar dari foto lab.</text>
+<text x="338" y="308" fill-opacity=".72">Model belajar dari foto lab.</text>
 </g>
 </svg>
 """
@@ -207,19 +237,21 @@ def slip_name(label):
     return f"{i['tanaman']}, {i['kondisi'][0].lower() + i['kondisi'][1:]}" if i else " ".join(inf.pretty(label))
 
 
-def sheet(photo=None, fields=None, stamp=None):
-    """Lembar herbarium. photo = data URI atau None (gambar petunjuk). fields = isi label atau None (label kosong)."""
-    rows = fields or {k: "" for k in ("Tanaman", "Determinasi", "Penyebab", "Keyakinan", "Det.", "No.", "Tanggal")}
-    label = "".join(f"<dt>{html.escape(k)}</dt><dd>{v}</dd>" for k, v in rows.items())
+def sheet(photo=None, caption=None, stamp=None):
+    """Lembar herbarium berisi foto. photo = data URI, atau None (gambar petunjuk cara memotret)."""
     if photo:
-        body = (f'<img class="spec" src="{photo}" alt="Foto daun yang diunggah">'
-                '<span class="strap" style="top:-6px;left:18%"></span>'
-                '<span class="strap" style="bottom:-6px;right:22%"></span>')
+        body = (f'<span class="frame"><img class="spec" src="{photo}" alt="Foto daun yang diunggah">'
+                '<span class="strap" style="top:-5px;left:14%"></span>'
+                '<span class="strap" style="bottom:-5px;right:16%"></span></span>')
     else:
         body = LEAF_SVG
     stamp_html = f'<div class="stamp">{stamp}</div>' if stamp else ""
-    return (f'<figure class="sheet">{stamp_html}<div class="mount">{body}</div>'
-            f'<div class="label"><h4>Herbarium digital Kelompok 9</h4><dl>{label}</dl></div></figure>')
+    cap = f'<div class="caption"><span>{caption[0]}</span><span>{caption[1]}</span></div>' if caption else ""
+    return f'<figure class="sheet">{stamp_html}<div class="mount">{body}</div>{cap}</figure>'
+
+
+def step(n, title):
+    return f'<div class="step"><span>{n}</span>{title}</div>'
 
 
 @st.cache_data
@@ -255,68 +287,78 @@ show(CSS)
 with st.sidebar:
     st.header("Pengaturan")
     if mode == "ENSEMBLE":
-        anggota = "".join(f"<br>{html.escape(m['family'])} ({m['scenario']}), bobot {m.get('weight', 1):.3f}"
-                          for m in cfg["members"])
-        show(f'<div class="side-mode on"><b>Ensemble aktif</b>, aturan {html.escape(cfg.get("rule", cfg["method"]))}, '
-             f'{len(members)} model.{anggota}</div>')
+        show(f'<div class="side-mode on"><b>Model siap.</b> Ensemble dari {len(members)} model.</div>')
     else:
         show(f'<div class="side-mode"><b>Mode demo.</b> Tebakan dibuat acak dari isi file, hanya untuk menguji '
              f'tampilan.<br>{html.escape(reason)}</div>')
     default_t = float(cfg.get("threshold", 0.5)) if cfg else 0.5
-    threshold = st.slider("Ambang yakin", 0.0, 1.0, default_t, 0.01,
-                          help="Bila peluang tebakan teratas di bawah ambang ini, label ditulis 'indet.' "
-                               "(belum dapat ditentukan). Nilai awal dipilih notebook S5 dari data validasi.")
+    threshold = st.slider("Batas yakin", 0.0, 1.0, default_t, 0.01,
+                          help="Kalau peluang tebakan teratas di bawah angka ini, app menjawab 'tidak yakin'.")
     cfg_tta = cfg.get("tta", "s1x8") if cfg else "s1x8"
     tta_mode = cfg_tta if cfg_tta in ("flip", "s1x8") else "s1x8"
-    tta = st.toggle("TTA 8 tampilan (resep S1)", value=cfg_tta not in (False, "none"),
-                    help="Rata-rata prediksi dari 8 versi foto: utuh, flip, potongan tengah dan empat sudut. "
-                         "Membantu bila daun kecil di bingkai (foto lapangan). Pada foto close-up efeknya netral "
-                         "atau sedikit merugikan. Sekitar 8 kali lebih lambat.")
+    tta = st.toggle("Cek foto dari 8 sudut (TTA)", value=cfg_tta not in (False, "none"),
+                    help="Prediksi dirata-rata dari 8 versi foto: utuh, dibalik, potongan tengah dan empat sudut. "
+                         "Membantu bila daun kecil di foto.")
     show_cam = st.toggle("Tampilkan Grad-CAM", value=True)
+    with st.expander("Detail model"):
+        if mode == "ENSEMBLE":
+            st.markdown("\n".join(f"- {m['family']}, {m['scenario'].upper()}, bobot {m.get('weight', 1):.2f}"
+                                  for m in cfg["members"]))
+            if cfg.get("pd_dev_macro_f1") is not None:
+                st.caption(f"Aturan {cfg.get('rule', cfg['method'])}. Macro-F1: {cfg.get('val_macro_f1', 0):.3f} "
+                           f"di val PlantVillage, {cfg['pd_dev_macro_f1']:.3f} di PlantDoc dev.")
+        elif cfg:
+            st.json({k: v for k, v in cfg.items() if k != "classes"}, expanded=False)
+        else:
+            st.write("Belum ada final_ensemble.json.")
+    show(f'<p class="side-foot">Data latih: PlantVillage, {N_FOTO} foto, 39 kelas termasuk satu kelas tanpa daun. '
+         'Uji lapangan: PlantDoc (Singh dkk. 2020). Tugas akhir Data Mining Kelompok 9. '
+         'Bukan pengganti diagnosis penyuluh pertanian.</p>')
 
-# ------------------------------------------------------------------ kepala halaman (70/30)
-head_l, head_r = st.columns([7, 3], gap="large")
-with head_l:
-    show('<h1 class="hb-title">Herbarium penyakit daun</h1>'
-         '<p class="hb-lead">Unggah foto satu daun. Model menebak satu dari 38 kombinasi tanaman dan kondisi '
-         'pada 14 tanaman, lalu menulis tebakannya di label spesimen.</p>')
-with head_r:
-    if mode == "ENSEMBLE" and cfg.get("pd_dev_macro_f1") is not None:
-        field = (f"Ensemble ini mencapai macro-F1 <b>{cfg['pd_dev_macro_f1']:.3f}</b> di PlantDoc dev "
-                 f"dan <b>{cfg.get('val_macro_f1', float('nan')):.3f}</b> di val PlantVillage.")
-    else:
-        field = ('Angka ensemble: <span class="hb-ph">[menyusul setelah hasil S1–S4]</span>. '
-                 f'Sebagai pembanding, B0 resep akhir S1 benar <b>{S1_PLANTDOC_ACC}</b> di foto lapangan PlantDoc.')
-    show(f'<p class="hb-caveat">Model belajar dari {N_FOTO} foto lab berlatar polos. Di foto lapangan ia jauh '
-         f'lebih sering salah. {field} Cocokkan gejalanya sendiri.</p>')
+# ------------------------------------------------------------------ kepala
+show('<div class="hb-title" role="heading" aria-level="1">Herbarium penyakit daun</div>'
+     '<p class="hb-lead">Unggah foto satu daun, lalu model menebak tanaman dan penyakitnya (14 tanaman, 38 kondisi). '
+     'Paling akurat untuk foto dekat dengan latar polos.</p>')
 
-# ------------------------------------------------------------------ badan (60/40)
-FOOT = ('<p class="foot">Data latih: PlantVillage (Mendeley), 55.448 foto, 39 kelas termasuk satu kelas latar tanpa daun. '
-        'Uji lapangan: PlantDoc (Singh dkk. 2020). Tugas akhir Data Mining Kelompok 9. '
-        'Bukan pengganti diagnosis penyuluh pertanian.</p>')
-body_box = st.container(key="body")  # di layar sempit kolom kanan (unggah & hasil) naik ke atas lewat CSS
-col_sheet, col_det = body_box.columns([3, 2], gap="large")
-with col_det:
-    up = st.file_uploader("Foto satu daun (JPG atau PNG)", type=["jpg", "jpeg", "png"])
+# ------------------------------------------------------------------ badan: 1 foto | 2 hasil | 3 penjelasan
+body_box = st.container(key="body")
+col_photo, col_result, col_why = body_box.columns([9, 9, 7], gap="medium")
+with col_photo:
+    show(step(1, "Foto daun"))
+    up = st.file_uploader("Foto satu daun (JPG atau PNG)", type=["jpg", "jpeg", "png"], label_visibility="collapsed")
 
 if up is None:
-    with col_sheet:
+    with col_photo:
         show(sheet())
-    with col_det:
-        show('<p class="muted">Belum ada spesimen. Label spesimen terisi setelah foto diunggah. '
-             'Foto yang mengikuti petunjuk di gambar daun memberi tebakan yang paling bisa dipercaya.</p>')
-    show(FOOT)
+    with col_result:
+        show(step(2, "Hasil"))
+        show(f'<div class="card"><ul class="legend">'
+             f'<li><span class="sw" style="background:{CHLOROPHYLL}"></span><span><b>Cukup yakin</b><br>'
+             f'Nama penyakit, penyebab, dan gejalanya ditampilkan.</span></li>'
+             f'<li><span class="sw" style="background:{CHLOROSIS}"></span><span><b>Tidak yakin</b><br>'
+             f'Model punya dugaan, tapi peluangnya di bawah batas yakin.</span></li>'
+             f'<li><span class="sw" style="background:{NECROSIS}"></span><span><b>Mungkin tidak ada daun</b><br>'
+             f'Foto lebih mirip latar kosong daripada daun.</span></li></ul></div>')
+    with col_why:
+        show(step(3, "Penjelasan"))
+        show('<div class="panel"><p class="muted" style="margin:0">Setelah foto diunggah, di sini muncul peta '
+             'Grad-CAM (bagian daun yang dilihat model) dan catatan gejala penyakitnya.</p></div>')
     st.stop()
 
 raw = up.getvalue()
 img = Image.open(io.BytesIO(raw)).convert("RGB")
+with col_photo:
+    show(sheet(data_uri(img), (f"No. {hashlib.sha256(raw).hexdigest()[:8]}", tanggal(datetime.date.today())),
+               stamp="Mode demo<br>tebakan palsu" if mode != "ENSEMBLE" else None))
 
-with st.spinner("Memeriksa daun ..."):
-    if mode == "ENSEMBLE":
-        prob = inf.predict_image(members, img, method=cfg["method"],
-                                 temperature=float(cfg.get("temperature", 1.0)), tta=tta_mode if tta else "none")
-    else:
-        prob = inf.demo_probs(raw, len(classes))
+with col_result:
+    show(step(2, "Hasil"))
+    with st.spinner("Memeriksa daun ..."):
+        if mode == "ENSEMBLE":
+            prob = inf.predict_image(members, img, method=cfg["method"],
+                                     temperature=float(cfg.get("temperature", 1.0)), tta=tta_mode if tta else "none")
+        else:
+            prob = inf.demo_probs(raw, len(classes))
 res = inf.decide(prob, classes, threshold=threshold)
 top1 = res["top"][0]
 info = INFO.get(top1["label"], {})
@@ -324,85 +366,63 @@ plant = info.get("tanaman") or inf.pretty(top1["label"])[0]
 cond = info.get("kondisi") or inf.pretty(top1["label"])[1]
 status = res["status"]
 
-det_by = (f"ensemble {html.escape(cfg.get('rule', cfg['method']))}, {len(members)} model" if mode == "ENSEMBLE"
-          else "mode demo (tebakan palsu)")
-fields = {
-    "Tanaman": html.escape(plant),
-    "Determinasi": html.escape(cond) if status == "ok" else f"indet. (dugaan: {html.escape(cond)})",
-    "Penyebab": binomial(info.get("penyebab", "-")) if status == "ok" else "-",
-    "Keyakinan": pct(top1["prob"]),
-    "Det.": det_by,
-    "No.": hashlib.sha256(raw).hexdigest()[:8],
-    "Tanggal": tanggal(datetime.date.today()),
-}
-with col_sheet:
-    show(sheet(data_uri(img), fields, stamp="Mode demo<br>tebakan palsu" if mode != "ENSEMBLE" else None))
-
-with col_det:
-    if status == "ok":
-        sw, line = CHLOROPHYLL, f"Cukup yakin, di atas ambang {pct(threshold)}."
-    elif status == "uncertain":
-        sw, line = CHLOROSIS, (f"Tidak yakin. Peluang tertinggi {pct(top1['prob'])}, di bawah ambang {pct(threshold)}. "
-                               "Coba foto lebih dekat dan lebih tajam.")
-    else:
-        sw, line = NECROSIS, (f"Mungkin tidak ada daun: kelas latar {pct(res['p_background'])}. Ini juga sering terjadi "
-                              "pada foto lapangan berlatar ramai. Kalau memang ada daun, dekatkan kamera sampai satu "
-                              "daun memenuhi bingkai.")
+with col_result:
     cause = binomial(info.get("penyebab", "-"))
-    name = f"{html.escape(plant)}, {html.escape(cond[0].lower() + cond[1:])}"
+    who = (f'<p class="plant">{html.escape(plant)}</p><div class="disease">{html.escape(cond)}</div>'
+           + (f'<p class="cause">{cause}</p>' if cause != "-" else ""))
+    conf = f'<div class="conf"><b>{pct(top1["prob"])}</b><span>keyakinan model</span></div>'
     if status == "ok":
-        body = f'<div class="det-name">{name}</div>' + (f'<p class="det-cause">{cause}</p>' if cause != "-" else "")
-    else:  # belum dapat ditentukan: tebakan turun derajat jadi dugaan
-        body = f'<div class="det-name indet">indet.</div><p class="det-guess">Dugaan terkuat: {name}</p>'
-    show(f'<div class="det-status"><span class="sw" style="background:{sw}"></span><span>{line}</span></div>{body}')
-
+        color, verdict, body = CHLOROPHYLL, "Cukup yakin", who + conf
+    elif status == "uncertain":
+        color, verdict = CHLOROSIS, "Tidak yakin"
+        body = (f'<p class="plant">Dugaan terkuat: {html.escape(plant)}</p><div class="disease">{html.escape(cond)}</div>'
+                + conf + f'<p class="advice">Di bawah batas yakin {pct(threshold)}. Coba foto lebih dekat dan tajam, '
+                         'dengan satu daun memenuhi bingkai.</p>')
+    else:
+        color, verdict = NECROSIS, "Mungkin tidak ada daun"
+        body = (f'<div class="disease" style="margin-top:.75rem">Daun tidak terdeteksi</div>'
+                f'<p class="advice">Peluang foto ini hanya latar: <b>{pct(res["p_background"])}</b>. Kalau memang ada daun, '
+                'dekatkan kamera sampai satu daun memenuhi bingkai.</p>')
     slips = "".join(
-        f'<li class="slip"><div class="slip-row"><span>{html.escape(slip_name(t["label"]))}</span>'
+        f'<li><div class="slip-row"><span>{html.escape(slip_name(t["label"]))}</span>'
         f'<span>{pct(t["prob"])}</span></div><div class="bar"><div style="width:{min(max(t["prob"], 0), 1) * 100:.1f}%">'
         f'</div></div></li>' for t in res["top"])
-    show(f'<div class="sec">Tiga kelas daun teratas</div><ul class="slips">{slips}</ul>')
+    top3 = "" if status == "maybe_no_leaf" else f'<div class="sub">3 kemungkinan teratas</div><ul class="slips">{slips}</ul>'
+    warn = " warn" if status == "uncertain" else ""
+    show(f'<div class="card" style="--st:{color}"><span class="verdict{warn}">{verdict}</span>{body}{top3}</div>')
 
-    show('<div class="sec">Bagian yang dilihat model</div>')
-    if not show_cam:
-        show('<p class="muted">Grad-CAM dimatikan di pengaturan.</p>')
+with col_why:
+    show(step(3, "Penjelasan"))
+    side = ['<div class="panel"><div class="sub">Bagian yang dilihat model</div>']
+    if status == "maybe_no_leaf":
+        side.append('<p class="muted">Tidak ditampilkan karena tidak ada daun yang terdeteksi.</p>')
+    elif not show_cam:
+        side.append('<p class="muted">Grad-CAM dimatikan di pengaturan.</p>')
     elif mode != "ENSEMBLE":
-        show('<p class="muted">Peta Grad-CAM muncul setelah checkpoint model tersedia. Mode demo tidak punya model '
-             'yang bisa ditanya.</p>')
+        side.append('<p class="muted">Peta Grad-CAM muncul setelah model tersedia. Mode demo tidak punya '
+                    'model yang bisa ditanya.</p>')
     else:
-        overlay = None
-        for model, _ in members:  # anggota CNN pertama; ViT dilewati
-            try:
-                overlay = inf.gradcam_overlay(model, img, classes.index(top1["label"]))
-            except Exception as e:
-                show(f'<p class="muted">Grad-CAM gagal untuk satu anggota: {html.escape(str(e))}</p>')
-            if overlay is not None:
-                break
+        overlay, errs = None, []
+        with st.spinner("Menghitung Grad-CAM ..."):
+            for model, _ in members:  # anggota CNN pertama; ViT dilewati
+                try:
+                    overlay = inf.gradcam_overlay(model, img, classes.index(top1["label"]))
+                except Exception as e:
+                    errs.append(html.escape(str(e)))
+                if overlay is not None:
+                    break
         if overlay is None:
-            show('<p class="muted">Tidak ada anggota CNN yang mendukung Grad-CAM.</p>')
+            side.append('<p class="muted">Tidak ada anggota CNN yang mendukung Grad-CAM.'
+                        + (f' Galat: {errs[0]}' if errs else '') + '</p>')
         else:
-            show(f'<figure class="cam"><img src="{data_uri(Image.fromarray(overlay))}" '
-                 'alt="Peta Grad-CAM untuk tebakan teratas"></figure>'
-                 '<p class="muted">Merah: area yang paling menentukan tebakan teratas. Kalau merahnya di latar, '
-                 'tebakan itu tidak berasal dari daun.</p>')
-
-    show('<div class="sec">Catatan</div>')
+            side.append(f'<figure class="cam"><img src="{data_uri(Image.fromarray(overlay), 480)}" '
+                        'alt="Peta Grad-CAM untuk tebakan teratas"></figure>'
+                        '<div class="scale">kurang berpengaruh<i></i>paling berpengaruh</div>')
     if status == "ok" and info:
-        show(f'<dl class="notes"><dt>Jenis penyebab</dt><dd>{html.escape(info["agen"])}</dd>'
-             f'<dt>Gejala kunci</dt><dd>{html.escape(info["gejala"])}</dd>'
-             f'<dt>Mudah tertukar</dt><dd>{html.escape(info["mirip"])}</dd></dl>'
-             '<p class="muted">Ringkasan dari catatan tim, bukan pengganti diagnosis penyuluh.</p>')
-    else:
-        show('<p class="muted">Catatan gejala hanya ditulis bila determinasi cukup yakin. '
-             'Untuk dugaan, lihat daftar kemungkinan di atas.</p>')
-
-with st.expander("Detail model"):
-    if cfg:
-        st.json({k: v for k, v in cfg.items() if k != "classes"})
-    else:
-        st.write("Belum ada final_ensemble.json.")
-    best = inf.RESULTS / "best.json"
-    if best.exists():
-        st.caption("Model terbaik per skenario (results/best.json)")
-        st.dataframe(json.loads(best.read_text()))
-
-show(FOOT)
+        side.append(f'<div class="sub">Catatan penyakit</div><dl class="notes"><dt>Penyebab</dt><dd>{html.escape(info["agen"])}</dd>'
+                    f'<dt>Gejala kunci</dt><dd>{html.escape(info["gejala"])}</dd>'
+                    f'<dt>Mirip dengan</dt><dd>{html.escape(info["mirip"])}</dd></dl>')
+    elif status == "uncertain":
+        side.append('<p class="muted" style="margin-top:.7rem">Catatan gejala baru ditampilkan kalau model cukup yakin.</p>')
+    side.append("</div>")
+    show("".join(side))

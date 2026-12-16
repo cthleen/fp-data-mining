@@ -239,7 +239,8 @@ def gradcam_overlay(model, img, class_idx, device="cpu"):
     from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
     from src import data
 
-    layer = _target_layer(model)
+    stages = getattr(model, "stages", None)  # ConvNeXt: Conv2d terakhirnya depthwise, petanya tidak bermakna
+    layer = stages[-1] if stages is not None else _target_layer(model)
     if layer is None:
         return None
     x = data.eval_transform()(img.convert("RGB"))[None].to(device)

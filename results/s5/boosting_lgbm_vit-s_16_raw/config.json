@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "boosting_lgbm_vit-s_16_raw",
+  "features": "vit-s_16_raw"
+}

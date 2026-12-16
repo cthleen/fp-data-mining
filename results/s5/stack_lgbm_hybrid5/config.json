@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "stack_lgbm",
+  "composition": "hybrid5",
+  "members": [
+    "s3:ConvNeXt-Tiny",
+    "s3:EfficientNet-B0",
+    "s3:MobileNetV3-Large",
+    "s3:ConvNeXt-Tiny (resep S1)",
+    "s2:ViT-S/16 + SVM RBF"
+  ],
+  "n_folds": 5
+}

@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "stack_lgbm",
+  "composition": "hybrid2",
+  "members": [
+    "s3:ConvNeXt-Tiny",
+    "s2:ViT-S/16 + SVM RBF"
+  ],
+  "n_folds": 5
+}
