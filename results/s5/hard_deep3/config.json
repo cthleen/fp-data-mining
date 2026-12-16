@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "hard",
+  "composition": "deep3",
+  "members": [
+    "s3:ConvNeXt-Tiny",
+    "s3:EfficientNet-B0",
+    "s3:MobileNetV3-Large"
+  ],
+  "n_folds": 5
+}

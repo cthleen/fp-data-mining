@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "geometric",
+  "composition": "hybrid3",
+  "members": [
+    "s3:ConvNeXt-Tiny",
+    "s3:EfficientNet-B0",
+    "s2:ViT-S/16 + SVM RBF"
+  ],
+  "n_folds": 5
+}

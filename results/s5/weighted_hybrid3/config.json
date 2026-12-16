@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "weighted",
+  "composition": "hybrid3",
+  "members": [
+    "s3:ConvNeXt-Tiny",
+    "s3:EfficientNet-B0",
+    "s2:ViT-S/16 + SVM RBF"
+  ],
+  "n_folds": 5,
+  "weights": {
+    "s3:ConvNeXt-Tiny": 0.3345,
+    "s3:EfficientNet-B0": 0.3345,
+    "s2:ViT-S/16 + SVM RBF": 0.331
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "soft",
+  "composition": "lapangan3",
+  "members": [
+    "s3:ConvNeXt-Tiny (resep S1)",
+    "s1:EfficientNet-B0 (resep S1)",
+    "s3:EfficientNet-B0 (resep S1)"
+  ],
+  "n_folds": 5
+}

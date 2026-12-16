@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "dummy": false,
+  "family": "stack_lr",
+  "composition": "deep2",
+  "members": [
+    "s3:ConvNeXt-Tiny",
+    "s3:EfficientNet-B0"
+  ],
+  "n_folds": 5
+}
