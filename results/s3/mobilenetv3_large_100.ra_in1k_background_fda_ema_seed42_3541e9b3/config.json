@@ -1,0 +1,58 @@
+{
+  "seed": 42,
+  "epochs": 12,
+  "batch_size": 64,
+  "lr": 0.0003,
+  "weight_decay": 0.05,
+  "patience": null,
+  "aug": "standard",
+  "loss": "cross_entropy",
+  "label_smoothing": 0.1,
+  "pretrained": true,
+  "amp": true,
+  "num_workers": 2,
+  "warmup_epochs": 1,
+  "ema_decay": 0.999,
+  "device": "cuda",
+  "plantwild_label_source_sha256": "cf99798d2f4cdebb57609e88d095995e294839f36b438531901259db6e814ba2",
+  "condition": "background_fda_ema",
+  "family": "MobileNetV3-Large",
+  "model": "mobilenetv3_large_100.ra_in1k",
+  "s1_run": "bg_paste2_strong_fda_ema_12ep",
+  "external_datasets": [
+    "plantdoc",
+    "plantwild",
+    "pp2020"
+  ],
+  "split_sha256": {
+    "train": "5a8fd7eafa840521ec668916a33887a1676a8e224b524f712f2fcea1342c6fbe",
+    "val": "cbbf8d75cb055825b2e8953c0c7a442aac2fe09452e54084bdd391b1c2649cba",
+    "test": "ef1fa5f7050dfe0504c0e3e734b0e6da77d17a7c97bab551f948fa51f39fc3e1"
+  },
+  "data_root": "/kaggle/input/datasets/hcharhi/plant-leaf-diseases-mendeley-tywbtsjrjv/Plant_leaf_diseases_dataset_without_augmentation/Plant_leave_diseases_dataset_without_augmentation",
+  "external_manifests": {
+    "plantdoc": {
+      "images": 2578,
+      "classes": 28,
+      "manifest_sha256": "c4e17b495bf70e467869782beffcc46a4546b90d262b84df68ae740d63a6e951",
+      "manifest_source": "shared_plantdoc_loader",
+      "manifest_file": "manifests/plantdoc_c4e17b495bf7.csv",
+      "dev": 2342,
+      "test": 236
+    },
+    "plantwild": {
+      "images": 2624,
+      "classes": 21,
+      "manifest_sha256": "f813b055454db9ebc220ed89572d39f27a413d3e6dbcf1026b1d19c594faf805",
+      "manifest_source": "official_v2_s3_mapping",
+      "manifest_file": "manifests/plantwild_f813b055454d.csv"
+    },
+    "pp2020": {
+      "images": 1730,
+      "classes": 3,
+      "manifest_sha256": "354d0a0b24edb6f726877e4159dec8356b27f00e4043ea6e39f4de3509d7f2d5",
+      "manifest_source": "kaggle_train_csv_s1_classes",
+      "manifest_file": "manifests/pp2020_354d0a0b24ed.csv"
+    }
+  }
+}
