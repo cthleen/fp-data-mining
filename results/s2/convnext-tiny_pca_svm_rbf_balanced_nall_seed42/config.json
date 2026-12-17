@@ -5,6 +5,8 @@
   "feature_type": "frozen_pretrained_embedding",
   "pca": true,
   "representation": "PCA",
+  "fda": false,
+  "fda_recipe": null,
   "model_id": "convnext_tiny.fb_in1k",
   "class_balance": "class_weight",
   "seed": 42,

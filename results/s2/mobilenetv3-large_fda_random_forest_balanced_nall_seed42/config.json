@@ -1,0 +1,19 @@
+{
+  "family": "MobileNetV3-Large_FDA",
+  "classifier": "random_forest_balanced",
+  "feature_dim": 1280,
+  "feature_type": "frozen_pretrained_embedding",
+  "pca": false,
+  "representation": "FDA",
+  "fda": true,
+  "fda_recipe": {
+    "method": "FourierMix low-frequency amplitude",
+    "p": 0.5,
+    "beta": 0.05,
+    "train_only": true
+  },
+  "model_id": "mobilenetv3_large_100.ra_in1k",
+  "class_balance": "class_weight",
+  "seed": 42,
+  "sample_limit_per_class": null
+}

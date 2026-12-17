@@ -1,0 +1,19 @@
+{
+  "family": "EfficientNet-B0_FDA",
+  "classifier": "svm_rbf_balanced",
+  "feature_dim": 1280,
+  "feature_type": "frozen_pretrained_embedding",
+  "pca": false,
+  "representation": "FDA",
+  "fda": true,
+  "fda_recipe": {
+    "method": "FourierMix low-frequency amplitude",
+    "p": 0.5,
+    "beta": 0.05,
+    "train_only": true
+  },
+  "model_id": "efficientnet_b0.ra_in1k",
+  "class_balance": "class_weight",
+  "seed": 42,
+  "sample_limit_per_class": null
+}
