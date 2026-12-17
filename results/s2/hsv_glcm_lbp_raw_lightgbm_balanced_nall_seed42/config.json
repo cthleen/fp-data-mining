@@ -5,6 +5,8 @@
   "feature_type": "handcrafted",
   "pca": false,
   "representation": "RAW",
+  "fda": false,
+  "fda_recipe": null,
   "model_id": null,
   "class_balance": "class_weight",
   "seed": 42,
